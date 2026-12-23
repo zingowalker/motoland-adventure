@@ -1,0 +1,238 @@
+import Link from "next/link";
+import Image from "next/image";
+import {
+  ArrowDown,
+  ArrowRight,
+  ArrowUpRight,
+  Compass,
+  Mountain,
+  Route,
+  ShieldCheck,
+} from "lucide-react";
+
+const tours = [
+  {
+    num: "01",
+    name: "Epic 7-Day Ladakh Motorcycle Tour",
+    days: "7 DAYS",
+    route: "Leh · Nubra · Pangong · Leh",
+    tag: "THE CLASSIC",
+    image:
+      "/images/epicmotorbiketour.png",
+    desc: "Experience the best of Ladakh on a 7-day motorcycle adventure featuring scenic mountain routes, iconic high-altitude passes, cultural discoveries, and professional local tour support.",
+  },
+  {
+    num: "02",
+    name: "Ladakh Motorcycle Tour: 11-Day Guided Himalayan Bike Expedition",
+    days: "11 DAYS",
+    route: "Leh · Zanskar · Keylong · Tso Moriri · Hanle · Umling La · Leh",
+    tag: "THE REMOTE ROUTE",
+    image:
+      "/images/uminglabiketour.png",
+    desc: "Experience an unforgettable 11-day Ladakh motorcycle tour through the mighty Himalayas, conquering legendary mountain passes, exploring remote valleys, and discovering the breathtaking beauty of Ladakh.",
+  },
+  {
+    num: "03",
+    name: "Manali Leh Srinagar Bike Tour",
+    days: "12 DAYS",
+    route: "Manali · Keylong · Sarchu · Leh · Nubra · Pangong · Kargil · Srinagar",
+    tag: "THE ULTIMATE EXPEDITION",
+    image:
+      "/images/zanskarmotorbiketour.png",
+    desc: "Planning your first Himalayan ride? Our guided Manali Leh Srinagar bike tour is built for both experienced and first-time Himalayan riders, with a well-paced route, acclimatization time, experienced guides, and a support vehicle and mechanic to help along the way.",
+  },
+];
+export default function Home() {
+  return (
+    <main>
+      <section className="hero">
+        <div className="hero-image" />
+        <div className="hero-shade" />
+        <div className="hero-content">
+          <div className="eyebrow light">
+            <span /> SMALL-GROUP MOTORCYCLE EXPEDITIONS · LEH, LADAKH
+          </div>
+          <h1>
+            THE ROAD
+            <br />
+            <em>LESS</em> <span>ORDINARY.</span>
+          </h1>
+          <p>
+            Some journeys change your perspective.
+            <br />
+            This one changes your altitude.
+          </p>
+          <div className="hero-actions">
+            <Link href="/tours" className="button button-orange">
+              EXPLORE EXPEDITIONS <ArrowUpRight size={17} />
+            </Link>
+            <Link href="/about" className="text-link light-link">
+              GET TO KNOW US <ArrowRight size={16} />
+            </Link>
+          </div>
+        </div>
+        <div className="hero-bottom">
+          <span>34°09' N — 77°34' E</span>
+          <span>THE INDIAN HIMALAYAS</span>
+          <span className="scroll-cue">
+            SCROLL TO EXPLORE <ArrowDown size={14} />
+          </span>
+        </div>
+        <div className="hero-index">01 / 04</div>
+      </section>
+      <section className="intro section-pad">
+        <div className="section-kicker">01 — THE CALL OF THE MOUNTAINS</div>
+        <div className="intro-grid">
+          <h2>
+            NOT JUST A<br />
+            RIDE. A <em>WAY</em>
+            <br />
+            OF SEEING.
+          </h2>
+          <div className="intro-copy">
+            <p className="lead">
+              The Himalayas don’t need a filter. They need to be experienced.
+            </p>
+            <p>
+              At Motoland Adventure, we take curious riders beyond the familiar
+              — across high mountain passes, through ancient villages and into
+              the wide-open landscapes of Ladakh. Thoughtfully planned, locally
+              rooted and made for the joy of the journey.
+            </p>
+            <Link href="/about" className="under-link">
+              THE MOTOLAND ADVENTURE WAY <ArrowUpRight size={15} />
+            </Link>
+          </div>
+        </div>
+        <div className="stat-strip">
+          <div>
+            <b>HIGH</b>
+            <span>ALTITUDE ROADS</span>
+          </div>
+          <div>
+            <b>SMALL</b>
+            <span>GROUP EXPERIENCES</span>
+          </div>
+          <div>
+            <b>LOCAL</b>
+            <span>LEH-BASED KNOW-HOW</span>
+          </div>
+          <div>
+            <b>REAL</b>
+            <span>HIMALAYAN ADVENTURE</span>
+          </div>
+        </div>
+      </section>
+      <section className="tour-section section-pad">
+        <div className="section-heading">
+          <div>
+            <div className="section-kicker">02 — CHOOSE YOUR JOURNEY</div>
+            <h2>THE HIMALAYAN EXPEDITIONS</h2>
+          </div>
+          <Link href="/tours" className="under-link">
+            VIEW ALL TOURS <ArrowUpRight size={15} />
+          </Link>
+        </div>
+        <div className="tour-grid">
+          {tours.map((t) => (
+            <article className="tour-card" key={t.num}>
+              <Link href="/tours" className="tour-image">
+                <Image
+                  src={t.image}
+                  alt="Himalayan mountain landscape"
+                  fill
+                  sizes="(max-width: 800px) 100vw, 33vw"
+                />
+                <span className="tour-number">{t.num}</span>
+                <span className="tour-tag">{t.tag}</span>
+              </Link>
+              <div className="tour-info">
+                <div className="tour-meta">
+                  <span>{t.days}</span>
+                  <span>{t.route}</span>
+                </div>
+                <h3>{t.name}</h3>
+                <p>{t.desc}</p>
+                <Link href="/contact" className="card-link">
+                  ENQUIRE ABOUT THIS RIDE <ArrowUpRight size={15} />
+                </Link>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+      <section className="manifesto">
+        <div className="manifesto-bg" />
+        <div className="manifesto-content">
+          <div className="section-kicker light">03 — WHY RIDE WITH US</div>
+          <h2>
+            TAKE THE LONG WAY.
+            <br />
+            <em>IT’S WORTH IT.</em>
+          </h2>
+          <p>
+            Unhurried days. Meaningful detours. A team that knows these
+            mountains. We believe the best part of a motorcycle expedition isn’t
+            just reaching the destination — it’s everything that happens along
+            the way.
+          </p>
+          <Link href="/about" className="button button-outline">
+            THE MOTOLAND APPROACH <ArrowUpRight size={16} />
+          </Link>
+        </div>
+      </section>
+      <section className="features section-pad">
+        <div className="section-kicker">04 — THE DETAILS MATTER</div>
+        <div className="feature-grid">
+          <div className="feature">
+            <Compass />
+            <h3>LOCAL KNOW-HOW</h3>
+            <p>
+              Leh-based planning and on-the-ground knowledge help shape a more
+              considered journey.
+            </p>
+          </div>
+          <div className="feature">
+            <Route />
+            <h3>ROUTES WITH PURPOSE</h3>
+            <p>
+              Multi-day rides designed around the landscape, the season and the
+              experience — not a checklist.
+            </p>
+          </div>
+          <div className="feature">
+            <ShieldCheck />
+            <h3>SAFETY-MINDED</h3>
+            <p>
+              Clear riding expectations, sensible pacing and practical
+              preparation are part of every plan.
+            </p>
+          </div>
+          <div className="feature">
+            <Mountain />
+            <h3>SMALL-GROUP FEEL</h3>
+            <p>
+              More room to connect with the road, the people and the places
+              along the way.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section className="cta-band">
+        <div>
+          <div className="section-kicker light">
+            YOUR 2027 HIMALAYAN STORY STARTS HERE
+          </div>
+          <h2>
+            READY TO FIND
+            <br />
+            <em>YOUR ROAD?</em>
+          </h2>
+        </div>
+        <Link href="/contact" className="button button-orange">
+          LET’S PLAN YOUR RIDE <ArrowUpRight size={17} />
+        </Link>
+      </section>
+    </main>
+  );
+}
