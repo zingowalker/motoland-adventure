@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-// @ts-expect-error -- Next.js handles global CSS imports at build time.
 import "./globals.css";
 import { SiteHeader, SiteFooter } from "./site-chrome";
 
