@@ -218,6 +218,112 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+{/* 05 — OFFICIAL RECOGNITION & MEMBERSHIPS */}
+
+<section className="recognition-section" id="recognition">
+  <div className="recognition-container">
+
+    <div className="recognition-heading">
+      <span className="recognition-eyebrow">
+        05 — TRUST & CREDIBILITY
+      </span>
+
+      <h2>
+        Recognised. Connected. <span>Local.</span>
+      </h2>
+
+      <p>
+        Proudly rooted in Ladakh, connected with the
+        local tourism industry and committed to
+        responsible Himalayan adventures.
+      </p>
+    </div>
+
+    <div className="recognition-grid">
+
+      {/* LADAKH TOURISM */}
+
+      <div className="recognition-card">
+        <div className="recognition-logo">
+          <img
+            src="/images/trust/ladakh-tourism.png"
+            alt="Ladakh Tourism logo"
+          />
+        </div>
+
+        <div className="recognition-info">
+          <span className="recognition-label">
+            OFFICIAL REGISTRATION
+          </span>
+
+          <h3>Registered with Ladakh Tourism</h3>
+
+          <p>
+            Department of Tourism, Union Territory of Ladakh.
+          </p>
+        </div>
+      </div>
+
+      {/* ALTOA */}
+
+      <div className="recognition-card">
+        <div className="recognition-logo">
+          <img
+            src="/images/trust/altoa.png"
+            alt="ALTOA association logo"
+          />
+        </div>
+
+        <div className="recognition-info">
+          <span className="recognition-label">
+            INDUSTRY ASSOCIATION
+          </span>
+
+          <h3>Member of ALTOA</h3>
+
+          <p>
+            All Ladakh Tour Operators Association.
+          </p>
+        </div>
+      </div>
+
+      {/* LBCL */}
+
+      <div className="recognition-card">
+        <div className="recognition-logo">
+          <img
+            src="/images/trust/lbrcl.png"
+            alt="LBCL cooperative logo"
+          />
+        </div>
+
+        <div className="recognition-info">
+          <span className="recognition-label">
+            CO-OPERATIVE MEMBERSHIP
+          </span>
+
+          <h3>Member of LBCL</h3>
+
+          <p>
+            Ladakh Bike Rental Co-operative Limited.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+    <div className="recognition-footer">
+      <span className="recognition-line"></span>
+
+      <p>PROUDLY ROOTED IN LEH, LADAKH, INDIA</p>
+
+      <span className="recognition-line"></span>
+    </div>
+
+  </div>
+</section>
+
       <section className="cta-band">
         <div>
           <div className="section-kicker light">
