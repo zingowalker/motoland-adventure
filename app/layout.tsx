@@ -1,16 +1,20 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { SiteHeader, SiteFooter } from "./site-chrome";
+import BusinessSchema from "./components/business-schema";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.motolandadventure.com"),
   title: {
-    default: "Motoland Adventure | Motorcycle Tours in Ladakh",
+    default: "Ladakh Motorcycle Tours 2027 | Motoland Adventure",
     template: "%s | Motoland Adventure",
   },
   description:
-    "Ride the Himalayas with Motoland Adventure. Guided multi-day Royal Enfield motorcycle tours through Ladakh, Nubra Valley, Pangong and Zanskar.",
-  keywords: [
+    "Explore Ladakh on guided motorcycle tours with Motoland Adventure. Discover Nubra Valley, Pangong Lake, Zanskar and the Himalayas on a Royal Enfield Himalayan 450.",
+  alternates: {
+    canonical: "/",
+  },
+    keywords: [
     "motorcycle tours in Leh Ladakh",
     "Ladakh bike trip operator",
     "Royal Enfield Ladakh tour",
@@ -22,12 +26,34 @@ export const metadata: Metadata = {
     apple: "/apple-icon.png",
   },
   openGraph: {
-    title: "Motoland Adventure — Find Your Way Into the Himalayas",
+    title: "Ladakh Motorcycle Tours | Motoland Adventure",
     description:
-      "Small-group motorcycle expeditions across Ladakh. Big landscapes. Real riding. Stories that stay with you.",
+      "Discover guided motorcycle expeditions across Ladakh and the Himalayas.",
+      url: "https://motolandadventure.com",
+    siteName: "Motoland Adventure",
+    locale: "en_IN",
     type: "website",
+    images: [
+      {
+        url: "/images/og-image.jpg",
+        width: 1648,
+        height: 928,
+        alt: "Motoland Adventure – Motorcycle Tours in Leh Ladakh",
+      },
+    ],
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Motoland Adventure | Motorcycle Tours in Leh Ladakh",
+    description: "Ride. Explore. Discover. Explore Ladakh by motorcycle.",
+    images: ["/images/og-image.jpg"],
   },
 };
+
 
 export default function RootLayout({
   children,
@@ -35,6 +61,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
+        <BusinessSchema />
         <SiteHeader />
         {children}
         <SiteFooter />

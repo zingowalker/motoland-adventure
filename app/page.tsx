@@ -50,7 +50,7 @@ export default function Home() {
         <div className="hero-shade" />
         <div className="hero-content">
           <div className="eyebrow light">
-            <span /> SMALL-GROUP MOTORCYCLE EXPEDITIONS · LEH, LADAKH
+            <span /> MOTORCYCLE EXPEDITIONS · LEH, LADAKH
           </div>
           <h1>
             THE ROAD
@@ -78,10 +78,10 @@ export default function Home() {
             SCROLL TO EXPLORE <ArrowDown size={14} />
           </span>
         </div>
-        <div className="hero-index">01 / 04</div>
+        {/* <div className="hero-index">01 / 04</div> */}
       </section>
       <section className="intro section-pad">
-        <div className="section-kicker">01 — THE CALL OF THE MOUNTAINS</div>
+        <div className="section-kicker">THE CALL OF THE MOUNTAINS</div>
         <div className="intro-grid">
           <h2>
             NOT JUST A<br />
@@ -126,7 +126,7 @@ export default function Home() {
       <section className="tour-section section-pad">
         <div className="section-heading">
           <div>
-            <div className="section-kicker">02 — CHOOSE YOUR JOURNEY</div>
+            <div className="section-kicker">CHOOSE YOUR JOURNEY</div>
             <h2>THE HIMALAYAN EXPEDITIONS</h2>
           </div>
           <Link href="/tours" className="under-link">
@@ -164,7 +164,7 @@ export default function Home() {
       <section className="manifesto">
         <div className="manifesto-bg" />
         <div className="manifesto-content">
-          <div className="section-kicker light">03 — WHY RIDE WITH US</div>
+          <div className="section-kicker light">WHY RIDE WITH US</div>
           <h2>
             TAKE THE LONG WAY.
             <br />
@@ -182,7 +182,7 @@ export default function Home() {
         </div>
       </section>
       <section className="features section-pad">
-        <div className="section-kicker">04 — THE DETAILS MATTER</div>
+        <div className="section-kicker">THE DETAILS MATTER</div>
         <div className="feature-grid">
           <div className="feature">
             <Compass />
@@ -226,7 +226,7 @@ export default function Home() {
 
     <div className="recognition-heading">
       <span className="recognition-eyebrow">
-        05 — TRUST & CREDIBILITY
+        TRUST & CREDIBILITY
       </span>
 
       <h2>
