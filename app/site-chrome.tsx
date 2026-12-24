@@ -28,6 +28,9 @@ export function SiteHeader() {
           <Link href="/about" onClick={() => setOpen(false)}>
             OUR STORY
           </Link>
+          <Link href="/about-ladakh" onClick={() => setOpen(false)}>
+            ABOUT LADAKH
+          </Link>
           <Link href="/contact" onClick={() => setOpen(false)}>
             CONTACT
           </Link>

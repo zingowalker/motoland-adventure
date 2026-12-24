@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     template: "%s | Motoland Adventure",
   },
   description:
-    "Explore Ladakh on guided motorcycle tours with Motoland Adventure. Discover Nubra Valley, Pangong Lake, Zanskar and the Himalayas on a Royal Enfield Himalayan 450.",
+    "Explore Ladakh on guided motorcycle tours with Motoland Adventure. Discover Nubra Valley, Pangong Lake, Zanskar on a Royal Enfield Himalayan 450.",
   alternates: {
     canonical: "/",
   },
