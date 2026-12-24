@@ -36,8 +36,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/images/og-image.jpg",
-        width: 1648,
-        height: 928,
+        width: 1200,
+        height: 630,
         alt: "Motoland Adventure – Motorcycle Tours in Leh Ladakh",
       },
     ],
