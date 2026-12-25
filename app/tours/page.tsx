@@ -15,6 +15,7 @@ const items = [
     route: "Leh → Nubra Valley → Pangong Lake → Leh",
     Km: "Approx. 815km",
     img: "/images/marshal.png",
+    alt: "Guided 7-day Ladakh motorcycle tour through dramatic Himalayan mountain landscapes",
     body: "Epic 7-day guided Ladakh motorcycle tour: ride high Himalayan passes, scenic valleys and remote villages with expert guides and full support.",
   },
   {
@@ -24,6 +25,7 @@ const items = [
     route: "Leh → Zanskar → Keylong → Tso Moriri → Hanle → Umling La → Leh",
     KM: "Approx 1,040km",
     img: "/images/group2biketour.png",
+    alt: "11-day guided motorcycle expedition across Ladakh's high mountain passes and valleys",
     body: "Join our guided Ladakh bike tour: ride the world's highest motorable passes, Pangong Lake and off-road trails with expert guides and full support.",
   },
   {
@@ -33,6 +35,7 @@ const items = [
     route: "Manali → Keylong → Sarchu → Leh → Nubra Valley → Pangong Lake → Kargil → Srinagar",
     KM: "Arrprox 1,300km",
     img: "/images/khardonglatopbiketour.png",
+    alt: "Royal Enfield motorcycle adventure Manali to Leh to Srinagar through the Himalayas with expert guides and full support",
     body: "Embark on a 12-day guided Manali-Leh-Srinagar motorcycle tour: ride through the Himalayas, crossing high passes, scenic valleys and remote villages with expert guides and full support.",
   },
   
@@ -64,7 +67,7 @@ export default function Tours() {
             <div className="tour-row-image">
               <Image
                 src={t.img}
-                alt="Mountain landscape on a Himalayan motorcycle expedition"
+                alt={t.alt}
                 fill
                 sizes="(max-width: 800px) 100vw, 48vw"
               />

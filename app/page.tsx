@@ -53,15 +53,15 @@ export default function Home() {
             <span /> MOTORCYCLE EXPEDITIONS · LEH, LADAKH
           </div>
           <h1>
-            THE ROAD
+            MOTORCYCLE
             <br />
-            <em>LESS</em> <span>ORDINARY.</span>
+            <em>TOURS</em> <span>IN LADAKH.</span>
           </h1>
-          <p>
+          {/* <p>
             Some journeys change your perspective.
             <br />
             This one changes your altitude.
-          </p>
+          </p> */}
           <div className="hero-actions">
             <Link href="/tours" className="button button-orange">
               EXPLORE EXPEDITIONS <ArrowUpRight size={17} />
