@@ -105,21 +105,21 @@ export default function Home() {
           </div>
         </div>
         <div className="stat-strip">
-          <div>
-            <b>HIGH</b>
-            <span>ALTITUDE ROADS</span>
+        <div>
+            <strong>LEH</strong>
+            <span>LOCALLY BASED</span>
           </div>
           <div>
-            <b>SMALL</b>
-            <span>GROUP EXPERIENCES</span>
+            <strong>450</strong>
+            <span>HIMALAYAN MOTORCYCLES</span>
           </div>
           <div>
-            <b>LOCAL</b>
-            <span>LEH-BASED KNOW-HOW</span>
+            <strong>GROUP</strong>
+            <span>AND PRIVATE TOURS</span>
           </div>
           <div>
-            <b>REAL</b>
-            <span>HIMALAYAN ADVENTURE</span>
+            <strong>2027</strong>
+            <span>THE NEXT EXPEDITION SEASON</span>
           </div>
         </div>
       </section>
@@ -342,3 +342,5 @@ export default function Home() {
     </main>
   );
 }
+
+
