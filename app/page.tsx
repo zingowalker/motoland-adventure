@@ -14,6 +14,7 @@ const tours = [
   {
     num: "01",
     name: "Epic 7-Day Ladakh Motorcycle Tour",
+    href: "/tours/7-day-ladakh-motorcycle-tour",
     days: "7 DAYS",
     route: "Leh · Nubra · Pangong · Leh",
     tag: "THE CLASSIC",
@@ -24,6 +25,7 @@ const tours = [
   {
     num: "02",
     name: "Ladakh Motorcycle Tour: 11-Day Guided Himalayan Bike Expedition",
+    href: "/tours/11-day-ladakh-motorcycle-tour",
     days: "11 DAYS",
     route: "Leh · Zanskar · Keylong · Tso Moriri · Hanle · Umling La · Leh",
     tag: "THE REMOTE ROUTE",
@@ -34,6 +36,7 @@ const tours = [
   {
     num: "03",
     name: "Manali Leh Srinagar Bike Tour",
+    href: "/tours/12-day-manali-leh-srinagar-bike-tour",
     days: "12 DAYS",
     route: "Manali · Keylong · Sarchu · Leh · Nubra · Pangong · Kargil · Srinagar",
     tag: "THE ULTIMATE EXPEDITION",
@@ -53,9 +56,9 @@ export default function Home() {
             <span /> MOTORCYCLE EXPEDITIONS · LEH, LADAKH
           </div>
           <h1>
-            MOTORCYCLE
+            MOTORBIKE
             <br />
-            <em>TOURS</em> <span>IN LADAKH.</span>
+            <span>TOURS, LADAKH.</span>
           </h1>
           {/* <p>
             Some journeys change your perspective.
@@ -133,7 +136,7 @@ export default function Home() {
             VIEW ALL TOURS <ArrowUpRight size={15} />
           </Link>
         </div>
-        <div className="tour-grid">
+        {/* <div className="tour-grid">
           {tours.map((t) => (
             <article className="tour-card" key={t.num}>
               <Link href="/tours" className="tour-image">
@@ -159,7 +162,40 @@ export default function Home() {
               </div>
             </article>
           ))}
+        </div> */}
+        <div className="tour-grid">
+  {tours.map((t) => (
+    <article className="tour-card" key={t.num}>
+      <Link href={t.href} className="tour-image">
+        <Image
+          src={t.image}
+          alt={`${t.name} motorcycle expedition in Ladakh`}
+          fill
+          sizes="(max-width: 800px) 100vw, 33vw"
+        />
+        <span className="tour-number">{t.num}</span>
+        <span className="tour-tag">{t.tag}</span>
+      </Link>
+
+      <div className="tour-info">
+        <div className="tour-meta">
+          <span>{t.days}</span>
+          <span>{t.route}</span>
         </div>
+
+        <h3>
+          <Link href={t.href}>{t.name}</Link>
+        </h3>
+
+        <p>{t.desc}</p>
+
+        <Link href={t.href} className="card-link">
+          EXPLORE THIS EXPEDITION <ArrowUpRight size={15} />
+        </Link>
+      </div>
+    </article>
+  ))}
+</div>
       </section>
       <section className="manifesto">
         <div className="manifesto-bg" />

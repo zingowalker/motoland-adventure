@@ -1322,3 +1322,163 @@ select {
   }
 
 } 
+
+
+/* =========================================
+   GLOBAL RESPONSIVE SPACING FIX
+   MOTOLAND ADVENTURE
+========================================= */
+
+:root {
+  --page-gutter: clamp(20px, 5.5vw, 88px);
+  --content-width: 1240px;
+}
+
+/* Prevent unwanted horizontal overflow */
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Main homepage sections */
+.section-pad {
+  padding-left: var(--page-gutter);
+  padding-right: var(--page-gutter);
+}
+
+/* Hero content */
+.hero-content {
+  padding-left: var(--page-gutter);
+  padding-right: var(--page-gutter);
+}
+
+/* Page hero content */
+.page-hero-content {
+  padding-left: var(--page-gutter);
+  padding-right: var(--page-gutter);
+}
+
+/* Manifesto section */
+.manifesto-content {
+  padding-left: var(--page-gutter);
+  padding-right: var(--page-gutter);
+}
+
+/* Recognition section */
+.recognition-section {
+  padding-left: var(--page-gutter);
+  padding-right: var(--page-gutter);
+}
+
+/* CTA section */
+.cta-band {
+  padding-left: var(--page-gutter);
+  padding-right: var(--page-gutter);
+}
+
+/* Footer */
+.footer {
+  padding-left: var(--page-gutter);
+  padding-right: var(--page-gutter);
+}
+
+/* Notice panel */
+.notice-panel {
+  padding-left: var(--page-gutter);
+  padding-right: var(--page-gutter);
+}
+
+/* About page */
+.value-copy {
+  padding-left: var(--page-gutter);
+  padding-right: var(--page-gutter);
+}
+
+/* Tour listing */
+.tour-list-section {
+  padding-left: var(--page-gutter);
+  padding-right: var(--page-gutter);
+}
+
+/* Contact page */
+.contact-section {
+  padding-left: var(--page-gutter);
+  padding-right: var(--page-gutter);
+}
+
+/* Recognition content alignment */
+.recognition-container {
+  width: 100%;
+  max-width: var(--content-width);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 850px) {
+  :root {
+    --page-gutter: 30px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 560px) {
+  :root {
+    --page-gutter: 20px;
+  }
+
+  .section-pad {
+    padding-top: 65px;
+    padding-bottom: 65px;
+  }
+
+  .hero-content {
+    padding-top: 205px;
+  }
+
+  .page-hero-content {
+    padding-bottom: 65px;
+  }
+
+  .manifesto-content {
+    padding-top: 65px;
+    padding-bottom: 65px;
+  }
+
+  .recognition-section {
+    padding-top: 65px;
+    padding-bottom: 65px;
+  }
+
+  .cta-band {
+    padding-top: 60px;
+    padding-bottom: 60px;
+  }
+
+  .footer {
+    padding-top: 45px;
+    padding-bottom: 20px;
+  }
+
+  .enquiry-form {
+    max-width: 100%;
+  }
+
+  .tour-row-image {
+    width: 100%;
+  }
+}

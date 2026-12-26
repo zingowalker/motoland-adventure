@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight, Heart, Map, Users } from "lucide-react";
+
+
 export const metadata: Metadata = {
   title: "About Motoland Adventure",
   description:
