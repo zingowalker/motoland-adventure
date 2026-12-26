@@ -58,7 +58,7 @@ export default function Home() {
           <h1>
             MOTORBIKE
             <br />
-            <span>TOURS, LADAKH.</span>
+            <em>TOURS,</em> <span>LADAKH.</span>
           </h1>
           {/* <p>
             Some journeys change your perspective.
