@@ -2,17 +2,16 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import "./tour.css";
+import ItineraryExplorer from "./ItineraryExplorer";
+import TourRouteMap from "./TourRouteMap";
 
 export const metadata: Metadata = {
   title: "7-Day Ladakh Motorcycle Tour | Guided Himalayan Expedition",
-
   description:
     "Join a 7-day guided Ladakh motorcycle tour with Motoland Adventure. Explore Nubra Valley, Khardung La, Turtuk and Pangong Lake on a Royal Enfield Himalayan 450.",
-
   alternates: {
     canonical: "/tours/7-day-ladakh-motorcycle-tour",
   },
-
   openGraph: {
     title: "7-Day Ladakh Motorcycle Tour | Motoland Adventure",
     description:
@@ -28,7 +27,7 @@ const itinerary = [
     day: "01",
     title: "Arrival in Leh – Welcome to Ladakh",
     route: "Leh",
-    distance: "Airport transfer / no riding",
+    distance: "Airport transfer / No riding",
     description:
       "Arrive in Leh and transfer to your accommodation. Spend the day resting and allowing your body to begin acclimatising to the high altitude. Our team will welcome you and explain the expedition.",
     activities: [
@@ -41,72 +40,74 @@ const itinerary = [
   {
     day: "02",
     title: "Sham Valley Sightseeing Tour",
-    route: "Leh - Hall of Fame - Magnetic Hill - Sangam Point - Leh",
-    distance: "240 km (approx.)",
+    route: "Leh – Hall of Fame – Magnetic Hill – Sangam Point – Leh",
+    distance: "Approx. 240 km",
     description:
-      "Explore the scenic landscapes and cultural landmarks of Sham Valley on a full-day sightseeing excursion from Leh. This route combines historical attractions, natural wonders and significant religious sites along the Indus Valley.",
+      "Explore the scenic landscapes and cultural landmarks of Sham Valley on a full-day excursion from Leh. This route combines historical attractions, natural wonders and significant sites along the Indus Valley.",
     activities: [
-      "Hall of Fame – Visit the Indian Army's museum dedicated to the history, courage and sacrifices of Indian soldiers.",
-      "Magnetic Hill – Experience Ladakh's famous optical illusion, where vehicles appear to move uphill.",
-      "Sangam Point – Witness the spectacular confluence of the Indus and Zanskar rivers.",
+      "Visit the Hall of Fame and discover the history of Indian soldiers.",
+      "Experience the famous optical illusion at Magnetic Hill.",
+      "Witness the spectacular confluence of the Indus and Zanskar rivers at Sangam Point.",
     ],
   },
   {
     day: "03",
-    title: "Leh to Nubra Valley via Khardung La Pass",
-    route: "Leh – Khardung La – Diskit – Huner - Khardung La - Leh",
-    distance: "130 km (approx.)",
+    title: "Leh to Nubra Valley via Khardung La",
+    route: "Leh – Khardung La – Diskit – Hunder",
+    distance: "Approx. 130 km",
     description:
-      "After breakfast, begin your motorcycle journey from Leh towards the beautiful Nubra Valley, crossing the legendary Khardung La Pass, one of the highest motorable mountain passes in the world. Enjoy spectacular views of the surrounding Himalayan peaks and rugged mountain terrain as you descend towards Nubra Valley.",
+      "Begin your motorcycle journey from Leh towards the beautiful Nubra Valley, crossing the legendary Khardung La Pass. Enjoy spectacular views of the surrounding Himalayan peaks and rugged mountain terrain as you descend into the valley. Explore the local surroundings before settling in for the night.",
     activities: [
-      "Ride across the iconic Khardung La Pass, a major highlight of any Ladakh motorcycle tour.",
-      "Enjoy a Bactrian camel ride.",
-      "Experience a traditional Ladakhi cultural programme in Hunder.",
-      "Overnight stay in Nubra Valley",
+      "Ride across the iconic Khardung La Pass.",
+      "Visit Diskit Monastery and explore its surroundings.",
+      "Experience a Bactrian camel ride in the sand dunes of Hunder.",
+      "Enjoy the unique landscapes of Nubra Valley.",
+      "Overnight stay in Hunder.",
     ],
   },
   {
     day: "04",
-    title: "Nubra Valley to Turtuk Village and Return",
-    route: "Hunder - Turtuk - Hunder",
-    distance: "150 km (approx.)",
+    title: "Discover Turtuk Village",
+    route: "Hunder – Turtuk – Hunder",
+    distance: "Approx. 150 km",
     description:
-      "After breakfast, get your motorcycle ready for a scenic ride from Nubra Valley to Turtuk Village, one of the northernmost inhabited villages in India. Follow the picturesque roads through the Shyok River Valley, surrounded by rugged mountains, open landscapes and spectacular Himalayan scenery. Located close to the India-Pakistan border, Turtuk offers a unique glimpse into the rich heritage and traditions of the Balti community. Known for its lush green fields, traditional stone houses, apricot orchards and distinctive local culture, this charming village offers a striking contrast to the barren mountain landscapes of Ladakh.",
+      "Ride from Nubra Valley to Turtuk Village, one of the northernmost inhabited villages in India. Follow the picturesque roads through the Shyok River Valley, surrounded by rugged mountains and spectacular scenery. Turtuk offers a unique glimpse into the heritage and traditions of the Balti community. Discover lush green fields, traditional stone houses and apricot orchards before returning to Hunder.",
     activities: [
-      "Enjoy a scenic motorcycle ride from Nubra Valley to Turtuk through the beautiful Shyok Valley.",
-      "Explore Turtuk Village, known for its lush green landscapes, apricot orchards and traditional Balti architecture.",
-      "Discover the unique history, culture and traditions of the Balti community.",
-      "Spend time exploring the village and enjoy a traditional local lunch.",
-      "After sightseeing, ride back through the scenic Shyok Valley to your campsite in Hunder",
+      "Enjoy a scenic motorcycle ride through the Shyok Valley.",
+      "Explore Turtuk's traditional Balti architecture and apricot orchards.",
+      "Discover the history and traditions of the local community.",
+      "Enjoy a traditional local lunch.",
+      "Return to Hunder for your overnight stay.",
     ],
   },
   {
     day: "05",
     title: "Nubra Valley to Pangong Lake via Shyok Valley",
-    route: "Nubra - Shyok - Chang La - Leh",
-    distance: "170 km (approx.)",
+    route: "Hunder – Shyok – Durbuk – Pangong Lake",
+    distance: "Approx. 170 km",
     description:
-      "Get ready for one of the most spectacular riding days of your Ladakh motorcycle expedition. After breakfast, leave Nubra Valley and ride towards the breathtaking Pangong Lake via the scenic Shyok Valley route. Known for its rugged terrain, dramatic mountain formations and vast open landscapes, this route offers an unforgettable high-altitude motorcycle riding experience. The Shyok Valley is a highlight of any Ladakh bike tour, with its raw Himalayan scenery, winding roads and striking contrasts of barren mountains and river valleys. The ever-changing landscape provides plenty of opportunities to stop, capture photographs and appreciate the remote beauty of this region. Continue your ride towards Durbuk Village, a popular stop for motorcycle travellers exploring this part of Ladakh. From here, proceed towards Pangong Lake, where the first glimpse of its spectacular blue waters against the surrounding mountains creates a memorable arrival. Ride alongside the magnificent shoreline of Pangong Lake, taking in its changing shades of blue and the vast Himalayan backdrop.",
+      "Get ready for one of the most spectacular riding days of your Ladakh expedition. Leave Nubra Valley and ride towards breathtaking Pangong Lake via the Shyok Valley route. Experience dramatic mountain formations, vast open landscapes and remote river terrain. Continue towards Durbuk before reaching the magnificent blue waters of Pangong Lake.",
     activities: [
-      "Experience an adventurous motorcycle ride from Nubra Valley to Pangong Lake via the Shyok Valley route.",
-      "Explore the dramatic landscapes of Shyok Valley, known for its rugged mountains and remote river terrain.",
-      "Stop at Durbuk Village, a scenic halt along the route.",
-      "Enjoy a scenic ride alongside Pangong Lake and admire its spectacular high-altitude surroundings.",
+      "Experience the adventurous Shyok Valley motorcycle route.",
+      "Explore the dramatic landscapes and remote river terrain.",
+      "Stop at Durbuk Village along the route.",
+      "Ride alongside the magnificent Pangong Lake.",
+      "Overnight stay near Pangong Lake.",
     ],
   },
   {
     day: "06",
     title: "Pangong Lake to Leh via Chang La Pass",
-    route: "Pangong - Chang La - Leh",
-    distance: "150 km (approx.)",
+    route: "Pangong Lake – Chang La – Leh",
+    distance: "Approx. 150 km",
     description:
-      "Wake up to the beautiful surroundings of Pangong Tso, one of the most spectacular high-altitude lakes in the Indian Himalayas. Enjoy breakfast at the campsite while taking in the magnificent views of the lake and its surrounding mountains. Take some time for a lakeside walk or photography before preparing for the return motorcycle ride to Leh. After breakfast, pack your luggage and get ready for an adventurous ride towards Chang La Pass, one of the highest motorable mountain passes in Ladakh. The route offers challenging mountain terrain, winding roads and spectacular Himalayan views, making it an exciting part of your 7-day Ladakh motorcycle tour. Follow the tour marshal's instructions throughout the journey, particularly across challenging road sections and designated off-road stretches. Enjoy the changing landscapes as you descend from the high-altitude mountain roads towards Leh. Upon reaching Leh, check into your hotel and spend the rest of the day relaxing or exploring the town at your own pace.",
+      "Wake up to the spectacular surroundings of Pangong Tso. Enjoy breakfast while taking in the magnificent views of the lake and surrounding mountains. Prepare for the return motorcycle ride towards Leh via Chang La Pass. Follow the mountain roads and enjoy the changing landscapes as you descend towards the Indus Valley. Arrive in Leh and check into your hotel.",
     activities: [
-      "Enjoy breakfast with spectacular views of Pangong Lake.",
-      "Take a peaceful lakeside walk and capture photographs of the surrounding Himalayan landscapes.",
-      "Ride from Pangong Tso to Leh via the legendary Chang La Pass (17,800 ft).",
-      "Experience challenging mountain roads and designated off-road sections along the route.",
-      "Arrive in Leh and relax after an adventurous day of motorcycle riding.",
+      "Enjoy breakfast with views of Pangong Lake.",
+      "Take a peaceful lakeside walk and capture photographs.",
+      "Ride towards Leh via the legendary Chang La Pass.",
+      "Experience the mountain roads and changing Himalayan landscapes.",
+      "Arrive in Leh and relax after the day's ride.",
     ],
   },
   {
@@ -115,9 +116,9 @@ const itinerary = [
     route: "Leh",
     distance: "Airport transfer",
     description:
-      "Enjoy breakfast and transfer to Leh Airport according to your flight schedule. Take home unforgettable memories of your Ladakh motorcycle expedition.",
+      "Enjoy breakfast and transfer to Leh Airport according to your flight schedule. Take home unforgettable memories of your Ladakh motorcycle expedition with Motoland Adventure.",
     activities: [
-      "Breakfast and checkout",
+      "Breakfast and hotel checkout",
       "Airport transfer",
       "Departure from Ladakh",
     ],
@@ -131,30 +132,97 @@ const inclusions = [
   "Six nights of accommodation on a twin-sharing basis",
   "Daily breakfast and dinner",
   "Basic motorcycle tool kit and roadside support",
-  "A Backup vehicle for support and luggage transport",
-  "First Aid box in the car",
-  "An oxygen cylinder in the car 24/7.",
-  "All the sightseeing and excursion as per the itinerary.",
+  "Backup vehicle for support and luggage transport",
+  "First-aid box in the support vehicle",
+  "Oxygen cylinder in the support vehicle",
+  "Sightseeing and excursions as per the itinerary",
 ];
 
 const exclusions = [
   "Flights to and from Leh",
   "Personal travel and medical insurance",
-  "Any entrance fee to the monastery and monument",
-  "Costs caused by personal riding damage or negligence",
-  "Any service not specifically listed under inclusions",
+  "Entrance fees to monasteries and monuments",
+  "Costs arising from personal riding damage or negligence",
   "Emergency evacuation and medical expenses",
+  "Any service not specifically mentioned under inclusions",
 ];
+
+const highlights = [
+  {
+    number: "01",
+    title: "Khardung La Pass",
+    description:
+      "Ride through one of Ladakh's most iconic high-altitude mountain passes.",
+  },
+  {
+    number: "02",
+    title: "Nubra Valley",
+    description:
+      "Discover dramatic desert landscapes, mountain scenery and traditional villages.",
+  },
+  {
+    number: "03",
+    title: "Turtuk Village",
+    description:
+      "Explore the distinctive Balti culture and beautiful village landscapes.",
+  },
+  {
+    number: "04",
+    title: "Pangong Lake",
+    description:
+      "Experience the spectacular blue waters of one of the Himalayas' most remarkable lakes.",
+  },
+];
+
+const faqs = [
+  {
+    question: "Which motorcycle is used for this tour?",
+    answer:
+      "The featured motorcycle is the Royal Enfield Himalayan 450, selected for its suitability for Himalayan touring.",
+  },
+  {
+    question: "Do I need previous motorcycle experience?",
+    answer:
+      "Yes. Participants should have previous motorcycle riding experience and be comfortable riding on mountain roads and changing road surfaces.",
+  },
+  {
+    question: "What is the best season for this tour?",
+    answer:
+      "The main riding season is generally between June and September, depending on road access and weather conditions.",
+  },
+  {
+    question: "Can I book a private motorcycle tour?",
+    answer:
+      "Yes. Motoland Adventure offers both group and private tour formats, subject to availability and operational arrangements.",
+  },
+  {
+    question: "Is acclimatisation included?",
+    answer:
+      "The itinerary includes time in Leh before the main mountain journey. Follow appropriate medical guidance and avoid strenuous activity or riding if you feel unwell.",
+  },
+  {
+    question: "Is the tour price displayed online?",
+    answer:
+      "We provide quotations on request. Contact our team with your preferred travel dates, group size and tour format to receive a tour proposal.",
+  },
+];
+
+const quotationHref =
+  "/contact?tour=Epic%207-Day%20Ladakh%20Motorcycle%20Tour" +
+  "&duration=7%20Days%20%2F%206%20Nights" +
+  "&motorcycle=Royal%20Enfield%20Himalayan%20450" +
+  "&startingPoint=Leh%2C%20Ladakh" +
+  "&tourFormat=Not%20decided" +
+  "&enquiry=Request%20a%20quotation";
 
 export default function SevenDayLadakhTour() {
   return (
     <main className="tour-page">
       {/* HERO */}
-
       <section className="tour-hero">
         <Image
           src="/images/tours/ladakh-7-day-tour.webp"
-          alt="Royal Enfield Himalayan motorcycle expedition in Ladakh"
+          alt="Himalayan motorcycle expedition through the dramatic mountains of Ladakh"
           fill
           priority
           sizes="100vw"
@@ -164,214 +232,283 @@ export default function SevenDayLadakhTour() {
         <div className="tour-hero-overlay" />
 
         <div className="tour-hero-content">
-          <span className="tour-eyebrow">
-            MOTOLAND ADVENTURE / GUIDED EXPEDITIONS
-          </span>
+          <div className="tour-hero-inner">
+            <span className="tour-eyebrow">
+              MOTOLAND ADVENTURE / GUIDED MOTORCYCLE EXPEDITIONS
+            </span>
 
-          <h1>
-            7-Day Ladakh
-            <br />
-            Motorcycle Tour
-          </h1>
+            <h1>
+              7-Day Ladakh
+              <br />
+              Motorcycle Tour
+            </h1>
 
-          <p>
-            Experience the Ultimate Himalayan Motorcycle Adventure Across
-            Khardung La, Nubra Valley, Turtuk, Shayok and Pangong Lake
-          </p>
-        </div>
-      </section>
+            <p>
+              An unforgettable Himalayan motorcycle expedition through Khardung
+              La, Nubra Valley, Turtuk and the spectacular Pangong Lake.
+            </p>
 
-      {/* TOUR INFORMATION */}
+            <div className="tour-hero-actions">
+              <a href="#itinerary" className="tour-btn-primary">
+                Explore the journey <span>↓</span>
+              </a>
 
-      <section className="tour-overview">
-        <div className="tour-overview-grid">
-          <div>
-            <span>Duration</span>
-            <strong>7 Days / 6 Nights</strong>
-          </div>
+              <Link href={quotationHref} className="tour-btn-outline">
+                Enquire now <span>↗</span>
+              </Link>
+            </div>
 
-          <div>
-            <span>Motorcycle</span>
-            <strong>Himalayan 450</strong>
-          </div>
-
-          <div>
-            <span>Starting Point</span>
-            <strong>Leh, Ladakh</strong>
-          </div>
-
-          <div>
-            <span>Tour Type</span>
-            <strong>Group / Private</strong>
+            <div className="tour-hero-caption">
+              <span>LEH, LADAKH</span>
+              <span>HIMALAYAN EXPEDITIONS</span>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* INTRODUCTION */}
-
-      <section className="tour-introduction section-pad">
-        <div className="tour-section-heading">
-          <span>THE EXPEDITION</span>
-          <h2>Discover the Himalayas on Two Wheels</h2>
-        </div>
-
-        <p>
-          Discover the rugged beauty of Ladakh on a 7-day guided motorcycle tour
-          with Motoland Adventure. Designed for riders seeking an authentic
-          Himalayan riding experience, this expedition takes you along
-          spectacular mountain roads, through remote Ladakhi villages and across
-          breathtaking high-altitude landscapes. Ride the Royal Enfield
-          Himalayan 450 with dedicated local riding support as you explore
-          iconic destinations, including the stunning Pangong Lake. Experience
-          the best of Ladakh motorcycle touring with a carefully planned route,
-          scenic Himalayan passes and an unforgettable journey through India's
-          high-altitude frontier.
-        </p>
-      </section>
-
-      {/* ITINERARY */}
-
-      <section className="tour-itinerary section-pad" id="itinerary">
-        <div className="tour-section-heading">
-          <span>YOUR JOURNEY</span>
-          <h2>7-Day Detailed Itinerary</h2>
-          <p>Every day brings a new Himalayan landscape.</p>
-        </div>
-
-        <div className="itinerary-list">
-          {itinerary.map((item) => (
-            <article className="itinerary-card" key={item.day}>
-              <div className="itinerary-content">
-                <span className="itinerary-day">DAY {item.day}</span>
-
-                <h3>{item.title}</h3>
-
-                <p className="itinerary-route">{item.route}</p>
-
-                <p className="itinerary-distance">{item.distance}</p>
-
-                <p>{item.description}</p>
-
-                <ul>
-                  {item.activities.map((activity) => (
-                    <li key={activity}>{activity}</li>
-                  ))}
-                </ul>
-              </div>
-            </article>
+      {/* TOUR FACTS */}
+      <section className="tour-facts">
+        <div className="tour-facts-inner">
+          {[
+            ["DURATION", "7 Days / 6 Nights"],
+            ["MOTORCYCLE", "Himalayan 450"],
+            ["START / FINISH", "Leh, Ladakh"],
+            ["TOUR FORMAT", "Group / Private"],
+            ["EXPERIENCE", "Guided Expedition"],
+          ].map(([label, value]) => (
+            <div className="tour-fact" key={label}>
+              <span>{label}</span>
+              <strong>{value}</strong>
+            </div>
           ))}
         </div>
       </section>
 
-      {/* INCLUSIONS / EXCLUSIONS */}
-
-      <section className="tour-inclusions section-pad">
-        <div className="tour-section-heading">
-          <span>YOUR TOUR EXPERIENCE</span>
-          <h2>Tour Inclusions & Exclusions</h2>
-        </div>
-
-        <div className="inclusion-grid">
-          <div className="inclusion-card">
-            <h3>Included in Your Tour</h3>
-
-            <ul>
-              {inclusions.map((item) => (
-                <li key={item}>
-                  <span>✓</span> {item}
-                </li>
-              ))}
-            </ul>
+      {/* INTRODUCTION */}
+      <section className="tour-introduction">
+        <div className="tour-intro-inner">
+          <div className="tour-intro-heading">
+            <span className="tour-kicker">THE EXPEDITION</span>
+            <h2>
+              Discover the Himalayas
+              <br />
+              on Two Wheels.
+            </h2>
           </div>
 
-          <div className="exclusion-card">
-            <h3>Not Included</h3>
+          <div className="tour-intro-content">
+            <p className="tour-intro-lead">
+              Seven days. Legendary mountain passes. Endless Himalayan horizons.
+            </p>
 
-            <ul>
-              {exclusions.map((item) => (
-                <li key={item}>
-                  <span>×</span> {item}
-                </li>
-              ))}
-            </ul>
+            <p>
+              Discover the rugged beauty of Ladakh on a guided motorcycle
+              expedition with Motoland Adventure. Designed for riders seeking an
+              authentic Himalayan experience, this journey takes you through
+              spectacular mountain roads, remote villages and breathtaking
+              high-altitude landscapes.
+            </p>
+
+            <p>
+              Ride the Royal Enfield Himalayan 450 with dedicated local riding
+              support as you explore Khardung La, Nubra Valley, Turtuk and the
+              magnificent Pangong Lake. Experience the best of Ladakh motorcycle
+              touring through a carefully planned journey.
+            </p>
+
+            <Link href="/contact" className="tour-text-link">
+              DISCUSS YOUR EXPEDITION <span>↗</span>
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* BOOKING CTA */}
+      {/* HIGHLIGHTS */}
+      <section className="tour-highlights">
+        <div className="tour-container">
+          <div className="tour-section-heading">
+            <span className="tour-kicker">THE ROUTE HIGHLIGHTS</span>
+            <h2>Four unforgettable experiences.</h2>
+            <p>
+              From legendary mountain passes to remote Himalayan communities,
+              discover the highlights of your journey.
+            </p>
+          </div>
 
-      <section className="tour-booking-cta">
-        <span>YOUR HIMALAYAN ADVENTURE STARTS HERE</span>
+          <div className="tour-highlight-grid">
+            {highlights.map((item) => (
+              <article className="tour-highlight-card" key={item.number}>
+                <span>{item.number}</span>
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
 
-        <h2>Ready to Ride Ladakh?</h2>
+      {/* ITINERARY */}
+      <section className="tour-itinerary" id="itinerary">
+        <div className="tour-container">
+          <div className="tour-section-heading">
+            <span className="tour-kicker">YOUR JOURNEY</span>
+            <h2>Seven days across Ladakh.</h2>
+            <p>
+              Explore your expedition day by day, from your arrival in Leh to
+              your final departure.
+            </p>
+          </div>
 
-        <p>
-          Interested in joining our Ladakh motorcycle expedition? Contact Us
-          fortour availability, departure dates and quotation.
-        </p>
+          <ItineraryExplorer itinerary={itinerary} />
+        </div>
+      </section>
+      <TourRouteMap />
 
-        <Link href="/contact" className="tour-btn-primary">
-          Enquire About This Tour →
-        </Link>
+      {/* INCLUSIONS */}
+      <section className="tour-inclusions">
+        <div className="tour-container">
+          <div className="tour-section-heading">
+            <span className="tour-kicker">YOUR TOUR EXPERIENCE</span>
+            <h2>Everything you need for the journey.</h2>
+            <p>
+              Understand what is included in your expedition and what you should
+              arrange independently.
+            </p>
+          </div>
+
+          <div className="tour-inclusion-grid">
+            <div className="tour-inclusion-card">
+              <div className="tour-inclusion-heading">
+                <span>01 / INCLUDED</span>
+                <h3>Included in your tour</h3>
+              </div>
+
+              <ul>
+                {inclusions.map((item) => (
+                  <li key={item}>
+                    <span className="tour-check">✓</span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="tour-exclusion-card">
+              <div className="tour-inclusion-heading">
+                <span>02 / NOT INCLUDED</span>
+                <h3>Not included</h3>
+              </div>
+
+              <ul>
+                {exclusions.map((item) => (
+                  <li key={item}>
+                    <span className="tour-cross">×</span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* RIDING SUPPORT */}
+      <section className="tour-support">
+        <div className="tour-support-inner">
+          <div>
+            <span className="tour-kicker">RIDE WITH CONFIDENCE</span>
+            <h2>
+              Local knowledge.
+              <br />
+              Dedicated riding support.
+            </h2>
+          </div>
+
+          <div className="tour-support-content">
+            <p>
+              Exploring Ladakh requires preparation, local knowledge and a
+              considered approach to mountain riding. Our guided expedition is
+              planned around the region's terrain and changing conditions.
+            </p>
+
+            <ul>
+              <li>Experienced motorcycle tour leader</li>
+              <li>Backup vehicle for luggage and support</li>
+              <li>Basic roadside motorcycle support</li>
+              <li>First-aid and oxygen support vehicle</li>
+            </ul>
+          </div>
+        </div>
       </section>
 
       {/* FAQ */}
-      {/* <section className="tour-faq section-pad">
-        <div className="tour-section-heading">
-          <span>TRAVEL INFORMATION</span>
-          <h2>Frequently Asked Questions</h2>
-        </div>
+      <section className="tour-faq">
+        <div className="tour-container tour-faq-inner">
+          <div className="tour-faq-heading">
+            <span className="tour-kicker">GOOD TO KNOW</span>
+            <h2>Frequently asked questions.</h2>
+            <p>
+              Important information to help you prepare for your Ladakh
+              motorcycle expedition.
+            </p>
+          </div>
 
-        <div className="faq-item">
-          <h3>Which motorcycle is used?</h3>
-          <p>
-            The featured motorcycle for this expedition is the Royal Enfield
-            Himalayan 450.
-          </p>
+          <div className="tour-faq-list">
+            {faqs.map((faq, index) => (
+              <details className="tour-faq-item" key={faq.question}>
+                <summary>
+                  <span className="tour-faq-number">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <strong>{faq.question}</strong>
+                  <span className="tour-faq-icon">+</span>
+                </summary>
+                <p>{faq.answer}</p>
+              </details>
+            ))}
+          </div>
         </div>
-
-        <div className="faq-item">
-          <h3>Do I need previous motorcycle experience?</h3>
-          <p>
-            Yes. Riders should have motorcycle riding experience.
-          </p>
-        </div>
-
-        <div className="faq-item">
-          <h3>What is the best season for this tour?</h3>
-          <p>
-            The best time to ride this expedition is between June and September.
-          </p>
-        </div>
-
-        <div className="faq-item">
-          <h3>Can I book a private motorcycle tour?</h3>
-          <p>
-            Yes. Motoland Adventure offers group and private tour formats,
-            subject to availability and operational arrangements.
-          </p>
-        </div>
-
-        <div className="faq-item">
-          <h3>Is acclimatisation included?</h3>
-          <p>
-            Yes. The itinerary allocates the first two days in Leh for
-            acclimatisation before the main mountain riding begins. Follow
-            medical guidance and do not ride if unwell.
-          </p>
-        </div>
-      </section> */}
+      </section>
 
       {/* FINAL CTA */}
+      <section className="tour-booking-cta">
+        <div className="tour-cta-inner">
+          <span className="tour-kicker">
+            YOUR HIMALAYAN ADVENTURE STARTS HERE
+          </span>
 
-      {/* <section className="tour-final-cta">
-        <h2>Explore Ladakh. Ride Beyond Ordinary.</h2>
-        <p>
-          Your Himalayan motorcycle expedition awaits with Motoland Adventure.
-        </p>
+          <h2>
+            The mountains are calling.
+            <br />
+            It's time to ride.
+          </h2>
 
-        <Link href="/contact">Plan Your Expedition →</Link>
-      </section> */}
+          <p>
+            Join Motoland Adventure for an unforgettable motorcycle journey
+            through the heart of Ladakh. Ask us about departure dates, private
+            tours and customised quotations.
+          </p>
+
+          <div className="tour-cta-actions">
+            <Link href="/contact" className="tour-btn-primary">
+              Request a tour quotation <span>↗</span>
+            </Link>
+
+            <a
+              href="https://wa.me/8527070823"
+              className="tour-btn-outline"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Chat on WhatsApp
+            </a>
+          </div>
+
+          <span className="tour-cta-footer">
+            MOTOLAND ADVENTURE / LEH, LADAKH
+          </span>
+        </div>
+      </section>
     </main>
   );
 }

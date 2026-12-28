@@ -1,14 +1,24 @@
 
-/* =========================================
+/* =====================================================
    MOTOLAND ADVENTURE
-   7-DAY LADAKH MOTORCYCLE TOUR
-========================================= */
+   PREMIUM MOTORCYCLE EXPEDITION
+   COMPLETE RESPONSIVE TOUR DETAIL PAGE
+===================================================== */
 
 .tour-page {
+  --tour-dark: #20231f;
+  --tour-black: #171916;
+  --tour-paper: #f5f4f0;
+  --tour-white: #ffffff;
+  --tour-muted: #777970;
+  --tour-accent: #b18b59;
+  --tour-border: #e5e3dc;
+
   width: 100%;
-  overflow: hidden;
-  background: #fff;
-  color: #202020;
+  overflow: clip;
+  color: var(--tour-dark);
+  background: var(--tour-white);
+  font-family: inherit;
 }
 
 .tour-page *,
@@ -17,1047 +27,1619 @@
   box-sizing: border-box;
 }
 
-.tour-page h1,
-.tour-page h2,
-.tour-page h3,
-.tour-page p {
-  margin-top: 0;
+.tour-page a {
+  text-decoration: none;
 }
 
-.tour-page p {
-  color: #686868;
-  font-size: 15px;
-  line-height: 1.8;
+.tour-page .tour-container {
+  width: min(1180px, calc(100% - 64px));
+  margin-inline: auto;
 }
 
-.section-pad {
-  padding: 100px 0;
-}
-
-/* CONTAINER */
-
-.tour-page .tour-section-heading {
-  max-width: 760px;
-  margin-bottom: 45px;
-}
-
-.tour-page .tour-section-heading > span,
-.tour-page .tour-booking-cta > span {
+.tour-page .tour-kicker {
   display: block;
-  margin-bottom: 18px;
-  color: #bd8239;
-  font-size: 11px;
+  margin-bottom: 19px;
+  color: var(--tour-accent);
+  font-size: 10px;
   font-weight: 800;
-  letter-spacing: 2.5px;
+  letter-spacing: 2.8px;
+  line-height: 1.6;
   text-transform: uppercase;
 }
 
-.tour-page .tour-section-heading h2 {
-  margin-bottom: 18px;
-  color: #202020;
-  font-size: clamp(30px, 4vw, 48px);
-  font-weight: 750;
-  line-height: 1.12;
-  letter-spacing: -1.5px;
-}
-
-.tour-page .tour-section-heading p {
-  max-width: 650px;
-}
-
-/* =========================================
-   HERO
-========================================= */
+/* =====================================================
+   01. HERO
+===================================================== */
 
 .tour-page .tour-hero {
   position: relative;
+  isolation: isolate;
   display: flex;
   align-items: center;
-  min-height: 680px;
+  width: 100%;
+  min-height: 700px;
+  height: min(85vh, 900px);
   overflow: hidden;
-  background: #242424;
-  color: #fff;
+  background: #20231f;
 }
 
 .tour-page .tour-hero-image {
-  z-index: 0;
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
+  object-position: center 55%;
 }
 
 .tour-page .tour-hero-overlay {
   position: absolute;
   inset: 0;
-  z-index: 1;
-  background: linear-gradient(
-    90deg,
-    rgba(0, 0, 0, .82) 0%,
-    rgba(0, 0, 0, .55) 52%,
-    rgba(0, 0, 0, .12) 100%
-  );
+  z-index: -1;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(14, 18, 15, .88) 0%,
+      rgba(14, 18, 15, .63) 48%,
+      rgba(14, 18, 15, .12) 100%
+    ),
+    linear-gradient(
+      0deg,
+      rgba(14, 18, 15, .48),
+      transparent 65%
+    );
 }
 
 .tour-page .tour-hero-content {
-  position: relative;
-  z-index: 2;
-  width: min(1180px, 90%);
+  width: 100%;
+  padding: 100px 32px;
+  color: white;
+}
+
+.tour-page .tour-hero-inner {
+  width: 100%;
+  max-width: 1180px;
   margin: 0 auto;
-  padding: 110px 0;
 }
 
 .tour-page .tour-eyebrow {
-  display: inline-block;
-  margin-bottom: 25px;
-  color: #e7a54c;
-  font-size: 12px;
+  display: block;
+  margin-bottom: 27px;
+  color: #d7c09c;
+  font-size: 10px;
   font-weight: 800;
   letter-spacing: 3px;
+  line-height: 1.7;
 }
 
 .tour-page .tour-hero h1 {
-  max-width: 850px;
-  margin-bottom: 25px;
-  color: #fff;
-  font-size: clamp(45px, 7vw, 84px);
-  font-weight: 800;
+  max-width: 900px;
+  margin: 0;
+  color: white;
+  font-size: clamp(48px, 7vw, 88px);
+  font-weight: 600;
   line-height: 1.02;
-  letter-spacing: -3px;
-  text-transform: uppercase;
+  letter-spacing: -3.5px;
 }
 
-.tour-page .tour-hero p {
-  max-width: 620px;
-  margin-bottom: 35px;
-  color: #eee;
-  font-size: 17px;
+.tour-page .tour-hero-inner > p {
+  max-width: 600px;
+  margin: 28px 0 0;
+  color: rgba(255,255,255,.88);
+  font-size: 16px;
+  line-height: 1.9;
 }
 
-.tour-page .tour-hero-buttons {
+.tour-page .tour-hero-actions,
+.tour-page .tour-cta-actions {
   display: flex;
+  align-items: center;
   flex-wrap: wrap;
-  gap: 14px;
+  gap: 13px;
+  margin-top: 35px;
 }
-
-/* BUTTONS */
 
 .tour-page .tour-btn-primary,
 .tour-page .tour-btn-outline {
+  min-height: 53px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 52px;
-  padding: 0 28px;
-  border: 1px solid #e7a54c;
-  background: #e7a54c;
-  color: #171717;
-  font-size: 12px;
+  gap: 25px;
+  padding: 15px 23px;
+  font-size: 10px;
   font-weight: 800;
-  text-decoration: none;
+  letter-spacing: 1.4px;
   text-transform: uppercase;
-  letter-spacing: 1px;
   transition: .25s ease;
 }
 
+.tour-page .tour-btn-primary {
+  border: 1px solid var(--tour-accent);
+  background: var(--tour-accent);
+  color: white;
+}
+
 .tour-page .tour-btn-primary:hover {
-  background: #fff;
-  border-color: #fff;
-  color: #171717;
-  transform: translateY(-3px);
+  border-color: #967344;
+  background: #967344;
 }
 
 .tour-page .tour-btn-outline {
-  border-color: rgba(255,255,255,.7);
+  border: 1px solid rgba(255,255,255,.6);
   background: transparent;
-  color: #fff;
+  color: white;
 }
 
 .tour-page .tour-btn-outline:hover {
-  background: #fff;
-  color: #171717;
+  background: white;
+  color: var(--tour-dark);
 }
 
-/* =========================================
-   TOUR OVERVIEW / QUICK INFORMATION
-========================================= */
-
-.tour-page .tour-overview {
-  padding: 35px 0;
-  background: #fff;
-}
-
-.tour-page .tour-overview-grid {
-  width: min(1100px, 90%);
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 25px;
-}
-
-.tour-page .tour-overview-grid > div {
-  padding: 15px 20px;
-  border-right: 1px solid #e8e8e8;
-}
-
-.tour-page .tour-overview-grid > div:last-child {
-  border-right: 0;
-}
-
-.tour-page .tour-overview-grid span {
-  display: block;
-  margin-bottom: 9px;
-  color: #929292;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-}
-
-.tour-page .tour-overview-grid strong {
-  display: block;
-  color: #222;
-  font-size: 16px;
-}
-
-/* =========================================
-   INTRODUCTION
-========================================= */
-
-.tour-page .tour-introduction {
-  width: min(1180px, 90%);
-  margin: 0 auto;
-}
-
-.tour-page .tour-introduction > p {
-  max-width: 850px;
-  font-size: 16px;
-}
-
-/* =========================================
-   ITINERARY
-========================================= */
-
-.tour-page .tour-itinerary {
-  background: #f6f6f4;
-}
-
-.tour-page .itinerary-list {
+.tour-page .tour-hero-caption {
   display: flex;
-  flex-direction: column;
   gap: 25px;
-}
-
-.tour-page .itinerary-card {
-  display: grid;
-  grid-template-columns: 0.85fr 1.15fr;
-  gap: 35px;
-  padding: 25px;
-  background: #fff;
-  border: 1px solid #eaeaea;
-  transition: .3s ease;
-}
-
-.tour-page .itinerary-card:hover {
-  box-shadow: 0 12px 35px rgba(0,0,0,.07);
-  transform: translateY(-3px);
-}
-
-.tour-page .itinerary-image {
-  position: relative;
-  min-height: 300px;
-  overflow: hidden;
-}
-
-.tour-page .itinerary-image img {
-  object-fit: cover;
-  transition: transform .6s ease;
-}
-
-.tour-page .itinerary-card:hover .itinerary-image img {
-  transform: scale(1.04);
-}
-
-.tour-page .itinerary-content {
-  align-self: center;
-  padding: 10px 5px;
-}
-
-.tour-page .itinerary-day {
-  display: inline-block;
-  margin-bottom: 15px;
-  color: #bd8239;
-  font-size: 12px;
-  font-weight: 800;
+  margin-top: 75px;
+  color: rgba(255,255,255,.7);
+  font-size: 9px;
+  font-weight: 700;
   letter-spacing: 2px;
 }
 
-.tour-page .itinerary-content h3 {
-  margin-bottom: 14px;
-  color: #222;
-  font-size: 23px;
-  line-height: 1.3;
+/* =====================================================
+   02. TOUR FACTS
+===================================================== */
+
+.tour-page .tour-facts {
+  position: relative;
+  z-index: 2;
+  background: white;
+  border-bottom: 1px solid var(--tour-border);
 }
 
-.tour-page .itinerary-route {
-  margin-bottom: 8px;
-  color: #333;
-  font-weight: 700;
+.tour-page .tour-facts-inner {
+  width: min(1180px, calc(100% - 64px));
+  min-height: 112px;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: center;
+  margin: 0 auto;
 }
 
-.tour-page .itinerary-distance {
-  display: inline-block;
-  margin-bottom: 15px;
-  padding: 7px 12px;
-  background: #f4f0e9;
-  color: #77521f;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: .5px;
+.tour-page .tour-fact {
+  min-width: 0;
+  padding: 18px 22px;
+  border-right: 1px solid var(--tour-border);
 }
 
-.tour-page .itinerary-content ul {
-  margin: 15px 0;
-  padding-left: 20px;
+.tour-page .tour-fact:first-child {
+  padding-left: 0;
 }
 
-.tour-page .itinerary-content li {
-  margin-bottom: 9px;
-  color: #666;
-  font-size: 14px;
-  line-height: 1.6;
-}
-
-.tour-page .map-link {
-  display: inline-block;
-  margin-top: 12px;
-  color: #a36a20;
-  font-size: 12px;
-  font-weight: 800;
-  text-decoration: none;
-  letter-spacing: .7px;
-  text-transform: uppercase;
-}
-
-.tour-page .map-link:hover {
-  color: #222;
-}
-
-/* =========================================
-   ROUTE MAP
-========================================= */
-
-.tour-page .tour-map-section {
-  background: #fff;
-}
-
-.tour-page .tour-map-box {
-  width: 100%;
-  height: 430px;
-  margin: 30px 0;
-  overflow: hidden;
-  background: #eee;
-  border: 1px solid #e8e8e8;
-}
-
-.tour-page .tour-map-box iframe {
-  width: 100%;
-  height: 100%;
+.tour-page .tour-fact:last-child {
   border: 0;
 }
 
-.tour-page .tour-small-note {
-  margin-top: 20px;
-  color: #888;
-  font-size: 12px;
+.tour-page .tour-fact span {
+  display: block;
+  margin-bottom: 10px;
+  color: #999990;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.7px;
 }
 
-/* =========================================
-   PRICING
-========================================= */
-
-.tour-page .tour-pricing {
-  background: #1c1c1c;
-  color: #fff;
+.tour-page .tour-fact strong {
+  display: block;
+  color: var(--tour-dark);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
 }
 
-.tour-page .tour-pricing .tour-section-heading h2 {
-  color: #fff;
+/* =====================================================
+   03. INTRODUCTION
+===================================================== */
+
+.tour-page .tour-introduction {
+  padding: 120px 32px;
+  background: white;
 }
 
-.tour-page .tour-pricing .tour-section-heading p {
-  color: #bbb;
-}
-
-.tour-page .pricing-grid {
+.tour-page .tour-intro-inner {
+  width: min(1180px, 100%);
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 25px;
+  grid-template-columns: 1fr 1fr;
+  gap: 100px;
+  margin: 0 auto;
 }
 
-.tour-page .pricing-card {
-  padding: 40px;
-  background: #292929;
-  border: 1px solid #414141;
+.tour-page .tour-intro-heading h2 {
+  max-width: 550px;
+  margin: 0;
+  color: var(--tour-dark);
+  font-size: clamp(39px, 5vw, 61px);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -2.6px;
 }
 
-.tour-page .pricing-card > span {
-  color: #e7a54c;
+.tour-page .tour-intro-content {
+  padding-top: 25px;
+}
+
+.tour-page .tour-intro-lead {
+  margin: 0 0 22px;
+  color: var(--tour-dark);
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.55;
+}
+
+.tour-page .tour-intro-content > p:not(.tour-intro-lead) {
+  margin: 0 0 18px;
+  color: var(--tour-muted);
+  font-size: 14px;
+  line-height: 2;
+}
+
+.tour-page .tour-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 17px;
+  margin-top: 15px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid var(--tour-accent);
+  color: var(--tour-dark);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.tour-page .tour-text-link span {
+  color: var(--tour-accent);
+  font-size: 17px;
+}
+
+/* =====================================================
+   04. HIGHLIGHTS
+===================================================== */
+
+.tour-page .tour-highlights {
+  padding: 110px 0;
+  background: var(--tour-paper);
+}
+
+.tour-page .tour-section-heading {
+  max-width: 780px;
+  margin-bottom: 55px;
+}
+
+.tour-page .tour-section-heading h2 {
+  margin: 0;
+  color: var(--tour-dark);
+  font-size: clamp(35px, 4.7vw, 57px);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -2px;
+}
+
+.tour-page .tour-section-heading > p {
+  max-width: 590px;
+  margin: 19px 0 0;
+  color: var(--tour-muted);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.tour-page .tour-highlight-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid #dcdad2;
+  border-bottom: 1px solid #dcdad2;
+}
+
+.tour-page .tour-highlight-card {
+  min-width: 0;
+  min-height: 230px;
+  padding: 34px 25px;
+  border-right: 1px solid #dcdad2;
+}
+
+.tour-page .tour-highlight-card:first-child {
+  padding-left: 0;
+}
+
+.tour-page .tour-highlight-card:last-child {
+  border-right: 0;
+}
+
+.tour-page .tour-highlight-card > span {
+  color: var(--tour-accent);
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 2px;
 }
 
-.tour-page .pricing-card h3 {
-  margin: 18px 0;
-  color: #fff;
-  font-size: 23px;
+.tour-page .tour-highlight-card h3 {
+  margin: 37px 0 13px;
+  color: var(--tour-dark);
+  font-size: 19px;
+  font-weight: 600;
 }
 
-.tour-page .pricing-card .price {
-  margin: 25px 0;
-  color: #e7a54c;
-  font-size: 35px;
+.tour-page .tour-highlight-card p {
+  margin: 0;
+  color: var(--tour-muted);
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+/* =====================================================
+   05. ITINERARY SECTION
+===================================================== */
+
+.tour-page .tour-itinerary {
+  padding: 115px 0;
+  background: #eeede8;
+  scroll-margin-top: 30px;
+}
+
+.tour-page .tour-itinerary .tour-section-heading {
+  margin-bottom: 48px;
+}
+
+.tour-page .itinerary-explorer {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+/* DAY SELECTOR */
+
+.tour-page .itinerary-day-tabs {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.tour-page .itinerary-tab {
+  min-width: 0;
+  min-height: 82px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 9px;
+  padding: 15px 18px;
+  border: 1px solid #deddd6;
+  border-radius: 0;
+  background: #faf9f6;
+  color: #64665f;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: .25s ease;
+}
+
+.tour-page .itinerary-tab:hover {
+  border-color: var(--tour-accent);
+  background: white;
+}
+
+.tour-page .itinerary-tab.is-active {
+  border-color: var(--tour-dark);
+  background: var(--tour-dark);
+  color: white;
+}
+
+.tour-page .itinerary-tab-label {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.tour-page .itinerary-tab strong {
+  font-size: 26px;
+  font-weight: 600;
+}
+
+/* DETAIL PANEL */
+
+.tour-page .itinerary-detail-panel {
+  min-width: 0;
+  padding: clamp(28px, 5.5vw, 72px);
+  border: 1px solid #e8e6df;
+  background: white;
+  box-shadow: 0 20px 60px rgba(32,35,31,.04);
+  animation: itineraryPanelIn .3s ease both;
+}
+
+@keyframes itineraryPanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tour-page .itinerary-detail-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding-bottom: 23px;
+  border-bottom: 1px solid var(--tour-border);
+}
+
+.tour-page .itinerary-detail-kicker,
+.tour-page .itinerary-meta-label {
+  color: var(--tour-accent);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  line-height: 1.6;
+}
+
+.tour-page .itinerary-day-count {
+  flex-shrink: 0;
+  color: var(--tour-dark);
+  font-size: 13px;
   font-weight: 800;
 }
 
-.tour-page .pricing-card .price small {
-  color: #bbb;
-  font-size: 13px;
-  font-weight: 400;
-}
-
-.tour-page .pricing-card p {
-  color: #bbb;
-}
-
-.tour-page .pricing-featured {
-  border-color: #e7a54c;
-}
-
-.tour-page .tour-pricing .tour-small-note {
+.tour-page .itinerary-day-count span {
+  padding: 0 5px;
   color: #aaa;
 }
 
-/* =========================================
-   INCLUSIONS AND EXCLUSIONS
-========================================= */
-
-.tour-page .tour-inclusions {
-  background: #fff;
+.tour-page .itinerary-detail-title {
+  max-width: 850px;
+  margin: 35px 0;
+  color: var(--tour-dark);
+  font-size: clamp(30px, 4vw, 47px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -1.7px;
+  overflow-wrap: anywhere;
 }
 
-.tour-page .inclusion-grid {
+.tour-page .itinerary-detail-meta {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: 1fr 220px;
   gap: 30px;
+  padding: 25px 0;
+  border-top: 1px solid var(--tour-border);
+  border-bottom: 1px solid var(--tour-border);
 }
 
-.tour-page .inclusion-card,
-.tour-page .exclusion-card {
-  padding: 35px;
-  background: #f7f7f5;
+.tour-page .itinerary-meta-item {
+  min-width: 0;
 }
 
-.tour-page .inclusion-card h3,
-.tour-page .exclusion-card h3 {
-  margin-bottom: 25px;
-  color: #222;
-  font-size: 22px;
+.tour-page .itinerary-meta-label {
+  display: block;
+  margin-bottom: 10px;
 }
 
-.tour-page .inclusion-card ul,
-.tour-page .exclusion-card ul {
+.tour-page .itinerary-meta-item p {
   margin: 0;
+  color: #41433c;
+  font-size: 14px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.tour-page .itinerary-meta-distance {
+  padding-left: 25px;
+  border-left: 1px solid var(--tour-border);
+}
+
+.tour-page .itinerary-meta-distance p {
+  font-weight: 700;
+}
+
+.tour-page .itinerary-detail-description {
+  max-width: 900px;
+  margin: 34px 0;
+}
+
+.tour-page .itinerary-detail-description p {
+  margin: 0;
+  color: #6c6e66;
+  font-size: 14px;
+  line-height: 2;
+}
+
+.tour-page .itinerary-activities {
+  max-width: 950px;
+  padding-top: 28px;
+  border-top: 1px solid var(--tour-border);
+}
+
+.tour-page .itinerary-activities ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 35px;
+  margin: 23px 0 0;
   padding: 0;
   list-style: none;
 }
 
-.tour-page .inclusion-card li,
-.tour-page .exclusion-card li {
+.tour-page .itinerary-activities li {
   display: flex;
+  align-items: flex-start;
   gap: 12px;
-  margin-bottom: 16px;
-  color: #606060;
+  min-width: 0;
+  margin: 0;
+  color: #565850;
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.tour-page .itinerary-activity-mark {
+  flex: 0 0 19px;
+  width: 19px;
+  height: 19px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2px;
+  border: 1px solid #c9b18b;
+  border-radius: 50%;
+  color: #9b7845;
+  font-size: 13px;
+}
+
+.tour-page .itinerary-panel-navigation {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 45px;
+  padding-top: 23px;
+  border-top: 1px solid var(--tour-border);
+}
+
+.tour-page .itinerary-nav-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  padding: 8px 0;
+  border: 0;
+  background: transparent;
+  color: var(--tour-dark);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.tour-page .itinerary-nav-button span {
+  color: var(--tour-accent);
+  font-size: 20px;
+}
+
+.tour-page .itinerary-nav-button:disabled {
+  color: #c5c4bd;
+  cursor: not-allowed;
+}
+
+.tour-page .itinerary-nav-button:disabled span {
+  color: #c5c4bd;
+}
+
+.tour-page .itinerary-explorer-note {
+  margin: 16px 0 0;
+  color: #85867e;
+  font-size: 10px;
+  line-height: 1.8;
+}
+
+.tour-page .itinerary-tab:focus-visible,
+.tour-page .itinerary-nav-button:focus-visible {
+  outline: 2px solid var(--tour-accent);
+  outline-offset: 4px;
+}
+
+/* =====================================================
+   06. INCLUSIONS / EXCLUSIONS
+===================================================== */
+
+.tour-page .tour-inclusions {
+  padding: 115px 0;
+  background: white;
+}
+
+.tour-page .tour-inclusion-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.tour-page .tour-inclusion-card,
+.tour-page .tour-exclusion-card {
+  min-width: 0;
+  padding: 42px;
+  border: 1px solid var(--tour-border);
+}
+
+.tour-page .tour-inclusion-card {
+  background: #f7f7f3;
+}
+
+.tour-page .tour-exclusion-card {
+  background: white;
+}
+
+.tour-page .tour-inclusion-heading {
+  padding-bottom: 27px;
+  border-bottom: 1px solid var(--tour-border);
+}
+
+.tour-page .tour-inclusion-heading > span {
+  color: var(--tour-accent);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.tour-page .tour-inclusion-heading h3 {
+  margin: 15px 0 0;
+  color: var(--tour-dark);
+  font-size: 25px;
+  font-weight: 600;
+}
+
+.tour-page .tour-inclusion-card ul,
+.tour-page .tour-exclusion-card ul {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tour-page .tour-inclusion-card li,
+.tour-page .tour-exclusion-card li {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  color: #62645c;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.tour-page .tour-check,
+.tour-page .tour-cross {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1px;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.tour-page .tour-check {
+  background: #e6ebdf;
+  color: #60754c;
+}
+
+.tour-page .tour-cross {
+  background: #f1e7e3;
+  color: #a66c5b;
+}
+
+/* =====================================================
+   07. RIDING SUPPORT
+===================================================== */
+
+.tour-page .tour-support {
+  padding: 105px 32px;
+  background: var(--tour-dark);
+  color: white;
+}
+
+.tour-page .tour-support-inner {
+  width: min(1180px, 100%);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 100px;
+  margin: 0 auto;
+}
+
+.tour-page .tour-support h2 {
+  margin: 0;
+  color: white;
+  font-size: clamp(38px, 5vw, 57px);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -2px;
+}
+
+.tour-page .tour-support-content {
+  padding-top: 20px;
+}
+
+.tour-page .tour-support-content > p {
+  margin: 0;
+  color: rgba(255,255,255,.7);
   font-size: 14px;
+  line-height: 2;
+}
+
+.tour-page .tour-support-content ul {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tour-page .tour-support-content li {
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(255,255,255,.13);
+  color: white;
+  font-size: 13px;
   line-height: 1.7;
 }
 
-.tour-page .inclusion-card li span {
-  color: #b77a2c;
+.tour-page .tour-support-content li::before {
+  content: "↗";
+  margin-right: 13px;
+  color: var(--tour-accent);
+}
+
+/* =====================================================
+   08. FAQ
+===================================================== */
+
+.tour-page .tour-faq {
+  padding: 115px 0;
+  background: var(--tour-paper);
+}
+
+.tour-page .tour-faq-inner {
+  display: grid;
+  grid-template-columns: .8fr 1.2fr;
+  gap: 90px;
+  align-items: start;
+}
+
+.tour-page .tour-faq-heading h2 {
+  margin: 0;
+  color: var(--tour-dark);
+  font-size: clamp(35px, 4.5vw, 51px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -1.8px;
+}
+
+.tour-page .tour-faq-heading > p {
+  max-width: 360px;
+  margin-top: 20px;
+  color: var(--tour-muted);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.tour-page .tour-faq-list {
+  border-top: 1px solid #dcdad2;
+}
+
+.tour-page .tour-faq-item {
+  border-bottom: 1px solid #dcdad2;
+}
+
+.tour-page .tour-faq-item summary {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  min-height: 76px;
+  padding: 17px 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+.tour-page .tour-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.tour-page .tour-faq-number {
+  flex-shrink: 0;
+  color: var(--tour-accent);
+  font-size: 10px;
   font-weight: 800;
 }
 
-.tour-page .exclusion-card li span {
-  color: #b94b3b;
-  font-weight: 800;
+.tour-page .tour-faq-item summary strong {
+  flex: 1;
+  color: var(--tour-dark);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.6;
 }
 
-/* =========================================
-   BOOKING CTA
-========================================= */
+.tour-page .tour-faq-icon {
+  flex-shrink: 0;
+  color: var(--tour-accent);
+  font-size: 23px;
+  transition: transform .2s ease;
+}
+
+.tour-page .tour-faq-item[open] .tour-faq-icon {
+  transform: rotate(45deg);
+}
+
+.tour-page .tour-faq-item > p {
+  margin: 0;
+  padding: 0 25px 25px 34px;
+  color: var(--tour-muted);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+/* =====================================================
+   09. FINAL BOOKING CTA
+===================================================== */
 
 .tour-page .tour-booking-cta {
-  padding: 90px 20px;
-  background: #e7a54c;
-  text-align: center;
+  position: relative;
+  isolation: isolate;
+  padding: 115px 32px;
+  overflow: hidden;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(15,19,16,.96),
+      rgba(15,19,16,.83)
+    ),
+    url("/images/tours/ladakh-7-day-tour.webp")
+      center 55% / cover no-repeat;
+  color: white;
 }
 
-.tour-page .tour-booking-cta > span {
-  color: #5a3d1b;
+.tour-page .tour-cta-inner {
+  width: min(1180px, 100%);
+  margin: 0 auto;
 }
 
 .tour-page .tour-booking-cta h2 {
-  margin-bottom: 20px;
-  color: #171717;
-  font-size: clamp(32px, 5vw, 48px);
+  max-width: 800px;
+  margin: 0;
+  color: white;
+  font-size: clamp(43px, 6.5vw, 76px);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -2.8px;
+}
+
+.tour-page .tour-booking-cta .tour-kicker {
+  color: #d2b78d;
 }
 
 .tour-page .tour-booking-cta p {
   max-width: 600px;
-  margin: 0 auto 28px;
-  color: #493a28;
+  margin: 25px 0 0;
+  color: rgba(255,255,255,.78);
+  font-size: 14px;
+  line-height: 1.9;
 }
 
-/* =========================================
-   FAQ
-========================================= */
-
-.tour-page .tour-faq {
-  background: #f6f6f4;
+.tour-page .tour-cta-footer {
+  display: block;
+  margin-top: 85px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255,255,255,.2);
+  color: rgba(255,255,255,.55);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
 }
 
-.tour-page .faq-item {
-  max-width: 900px;
-  padding: 25px 0;
-  border-bottom: 1px solid #dedede;
-}
+/* =====================================================
+   TABLET
+===================================================== */
 
-.tour-page .faq-item h3 {
-  margin-bottom: 12px;
-  color: #222;
-  font-size: 18px;
-}
+@media (max-width: 1024px) {
 
-.tour-page .faq-item p {
-  margin-bottom: 0;
-}
-
-/* =========================================
-   FINAL CTA
-========================================= */
-
-.tour-page .tour-final-cta {
-  padding: 90px 20px;
-  background: #1c1c1c;
-  text-align: center;
-}
-
-.tour-page .tour-final-cta h2 {
-  margin-bottom: 20px;
-  color: #fff;
-  font-size: clamp(30px, 5vw, 45px);
-}
-
-.tour-page .tour-final-cta p {
-  color: #bbb;
-}
-
-.tour-page .tour-final-cta a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 52px;
-  margin-top: 15px;
-  padding: 0 28px;
-  background: #e7a54c;
-  color: #171717;
-  font-size: 12px;
-  font-weight: 800;
-  text-decoration: none;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-}
-
-.tour-page .tour-final-cta a:hover {
-  background: #fff;
-}
-
-/* =========================================
-   RESPONSIVE
-========================================= */
-
-@media (max-width: 900px) {
-  .tour-page .tour-overview-grid {
-    grid-template-columns: repeat(2, 1fr);
+  .tour-page .tour-container,
+  .tour-page .tour-facts-inner {
+    width: calc(100% - 60px);
   }
 
-  .tour-page .tour-overview-grid > div:nth-child(2) {
-    border-right: 0;
+  .tour-page .tour-intro-inner,
+  .tour-page .tour-support-inner {
+    gap: 55px;
   }
 
-  .tour-page .itinerary-card {
-    grid-template-columns: 1fr 1fr;
-    gap: 22px;
+  .tour-page .tour-faq-inner {
+    gap: 45px;
   }
 
-  .tour-page .itinerary-image {
-    min-height: 250px;
+  .tour-page .tour-highlight-card {
+    padding: 28px 17px;
+  }
+
+  .tour-page .tour-inclusion-card,
+  .tour-page .tour-exclusion-card {
+    padding: 30px;
+  }
+
+  .tour-page .tour-fact {
+    padding-inline: 13px;
+  }
+
+  .tour-page .tour-fact strong {
+    font-size: 12px;
   }
 }
 
-@media (max-width: 600px) {
+/* =====================================================
+   MOBILE / SMALL TABLET
+===================================================== */
+
+@media (max-width: 767px) {
+
+  .tour-page .tour-container,
+  .tour-page .tour-facts-inner {
+    width: calc(100% - 40px);
+  }
+
   .tour-page .tour-hero {
-    min-height: 590px;
+    min-height: 600px;
+    height: 78svh;
+    max-height: 800px;
+  }
+
+  .tour-page .tour-hero-image {
+    object-position: 62% center;
+  }
+
+  .tour-page .tour-hero-overlay {
+    background:
+      linear-gradient(
+        90deg,
+        rgba(14,18,15,.84),
+        rgba(14,18,15,.43)
+      ),
+      linear-gradient(
+        0deg,
+        rgba(14,18,15,.55),
+        transparent 85%
+      );
   }
 
   .tour-page .tour-hero-content {
-    padding: 80px 0;
+    padding: 70px 24px;
   }
 
   .tour-page .tour-hero h1 {
-    font-size: 43px;
+    font-size: clamp(43px, 9vw, 65px);
+    letter-spacing: -2px;
+  }
+
+  .tour-page .tour-hero-inner > p {
+    max-width: 470px;
+    font-size: 14px;
+  }
+
+  .tour-page .tour-hero-caption {
+    margin-top: 48px;
+  }
+
+  .tour-page .tour-facts-inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 10px 0;
+  }
+
+  .tour-page .tour-fact {
+    padding: 18px 12px;
+    border-bottom: 1px solid var(--tour-border);
+  }
+
+  .tour-page .tour-fact:first-child {
+    padding-left: 12px;
+  }
+
+  .tour-page .tour-fact:nth-child(2n) {
+    border-right: 0;
+  }
+
+  .tour-page .tour-fact:last-child {
+    border-bottom: 0;
+  }
+
+  .tour-page .tour-introduction,
+  .tour-page .tour-highlights,
+  .tour-page .tour-itinerary,
+  .tour-page .tour-inclusions,
+  .tour-page .tour-support,
+  .tour-page .tour-faq {
+    padding: 75px 0;
+  }
+
+  .tour-page .tour-intro-inner,
+  .tour-page .tour-support-inner,
+  .tour-page .tour-faq-inner {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .tour-page .tour-intro-content,
+  .tour-page .tour-support-content {
+    padding-top: 0;
+  }
+
+  .tour-page .tour-section-heading {
+    margin-bottom: 35px;
+  }
+
+  .tour-page .tour-highlight-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tour-page .tour-highlight-card {
+    min-height: 200px;
+    padding: 25px 16px;
+    border-bottom: 1px solid #dcdad2;
+  }
+
+  .tour-page .tour-highlight-card:nth-child(2n) {
+    border-right: 0;
+  }
+
+  .tour-page .tour-highlight-card:nth-child(odd) {
+    padding-left: 0;
+  }
+
+  .tour-page .tour-highlight-card h3 {
+    margin-top: 25px;
+    font-size: 17px;
+  }
+
+  .tour-page .tour-itinerary .tour-section-heading {
+    margin-bottom: 30px;
+  }
+
+  .tour-page .itinerary-day-tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 2px 2px 12px;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    scrollbar-color: #b9aa91 transparent;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .tour-page .itinerary-tab {
+    flex: 0 0 75px;
+    min-height: 72px;
+    padding: 12px;
+    scroll-snap-align: start;
+  }
+
+  .tour-page .itinerary-detail-panel {
+    padding: 32px 25px;
+  }
+
+  .tour-page .itinerary-detail-meta {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .tour-page .itinerary-meta-distance {
+    padding: 0;
+    border: 0;
+  }
+
+  .tour-page .itinerary-activities ul {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+
+  .tour-page .tour-inclusion-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tour-page .tour-faq-inner {
+    gap: 30px;
+  }
+
+  .tour-page .tour-booking-cta {
+    padding: 85px 25px;
+  }
+
+  .tour-page .tour-cta-footer {
+    margin-top: 60px;
+  }
+}
+
+/* =====================================================
+   SMALL MOBILE
+===================================================== */
+
+@media (max-width: 480px) {
+
+  .tour-page .tour-container,
+  .tour-page .tour-facts-inner {
+    width: calc(100% - 32px);
+  }
+
+  .tour-page .tour-hero {
+    min-height: 570px;
+    height: 78svh;
+  }
+
+  .tour-page .tour-hero-content {
+    padding: 55px 18px;
+  }
+
+  .tour-page .tour-eyebrow {
+    max-width: 290px;
+    font-size: 8px;
+    letter-spacing: 2px;
+  }
+
+  .tour-page .tour-hero h1 {
+    font-size: clamp(39px, 10vw, 53px);
     letter-spacing: -1.5px;
   }
 
-  .tour-page .tour-hero p {
-    font-size: 15px;
+  .tour-page .tour-hero-inner > p {
+    font-size: 13px;
+    line-height: 1.8;
   }
 
-  .tour-page .tour-hero-buttons {
-    flex-direction: column;
+  .tour-page .tour-hero-actions {
     align-items: stretch;
+    flex-direction: column;
+    max-width: 270px;
   }
 
   .tour-page .tour-btn-primary,
   .tour-page .tour-btn-outline {
-    width: 100%;
+    min-height: 49px;
+    justify-content: center;
   }
 
-  .tour-page .section-pad {
-    padding: 70px 0;
+  .tour-page .tour-hero-caption {
+    gap: 13px;
+    font-size: 7px;
+    letter-spacing: 1.3px;
   }
 
-  .tour-page .tour-overview-grid {
-    grid-template-columns: repeat(2, 1fr);
+  .tour-page .tour-fact {
+    padding: 16px 9px;
+  }
+
+  .tour-page .tour-fact:first-child {
+    padding-left: 9px;
+  }
+
+  .tour-page .tour-fact span {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .tour-page .tour-fact strong {
+    font-size: 11px;
+  }
+
+  .tour-page .tour-intro-heading h2,
+  .tour-page .tour-section-heading h2 {
+    font-size: 35px;
+    letter-spacing: -1.3px;
+  }
+
+  .tour-page .tour-intro-lead {
+    font-size: 18px;
+  }
+
+  .tour-page .tour-highlight-card {
+    min-height: 195px;
+    padding: 22px 12px;
+  }
+
+  .tour-page .tour-highlight-card h3 {
+    font-size: 15px;
+  }
+
+  .tour-page .tour-highlight-card p {
+    font-size: 11px;
+  }
+
+  .tour-page .itinerary-detail-panel {
+    padding: 23px 17px;
+  }
+
+  .tour-page .itinerary-detail-title {
+    margin: 25px 0;
+    font-size: 29px;
+    letter-spacing: -1px;
+  }
+
+  .tour-page .itinerary-detail-kicker {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .tour-page .itinerary-day-count {
+    font-size: 10px;
+  }
+
+  .tour-page .itinerary-detail-description p {
+    font-size: 13px;
+    line-height: 1.85;
+  }
+
+  .tour-page .itinerary-activities li {
+    font-size: 11px;
+  }
+
+  .tour-page .itinerary-nav-button {
+    font-size: 10px;
+  }
+
+  .tour-page .tour-inclusion-card,
+  .tour-page .tour-exclusion-card {
+    padding: 25px 19px;
+  }
+
+  .tour-page .tour-inclusion-heading h3 {
+    font-size: 21px;
+  }
+
+  .tour-page .tour-inclusion-card li,
+  .tour-page .tour-exclusion-card li {
+    font-size: 11px;
+  }
+
+  .tour-page .tour-support h2,
+  .tour-page .tour-faq-heading h2 {
+    font-size: 36px;
+  }
+
+  .tour-page .tour-faq-item summary {
     gap: 10px;
   }
 
-  .tour-page .tour-overview-grid > div {
-    padding: 12px 8px;
-    border-right: 0;
-    border-bottom: 1px solid #eee;
+  .tour-page .tour-faq-item summary strong {
+    font-size: 11px;
   }
 
-  .tour-page .tour-overview-grid strong {
-    font-size: 14px;
+  .tour-page .tour-booking-cta h2 {
+    font-size: 43px;
+    letter-spacing: -1.5px;
   }
 
-  .tour-page .itinerary-card {
-    grid-template-columns: 1fr;
-    padding: 18px;
+  .tour-page .tour-cta-actions {
+    align-items: stretch;
+    flex-direction: column;
   }
+}
 
-  .tour-page .itinerary-image {
-    min-height: 230px;
-  }
+/* =====================================================
+   ACCESSIBILITY
+===================================================== */
 
-  .tour-page .itinerary-content {
-    padding: 5px 0;
+@media (prefers-reduced-motion: reduce) {
+  .tour-page *,
+  .tour-page *::before,
+  .tour-page *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
   }
+}
 
-  .tour-page .pricing-grid,
-  .tour-page .inclusion-grid {
-    grid-template-columns: 1fr;
-  }
 
-  .tour-page .pricing-card,
-  .tour-page .inclusion-card,
-  .tour-page .exclusion-card {
-    padding: 25px;
-  }
 
-  .tour-page .tour-map-box {
-    height: 300px;
-  }
+/* =========================================
+   MOTOLAND ADVENTURE
+   INTRODUCTION SECTION
+========================================= */
 
-  .tour-page .tour-booking-cta,
-  .tour-page .tour-final-cta {
-    padding: 70px 20px;
-  }
+.tour-page .tour-introduction {
+  width: 100%;
+  padding: 110px 6%;
+  background: #ffffff;
+  box-sizing: border-box;
+}
+
+.tour-page .tour-intro-inner {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: clamp(40px, 7vw, 110px);
+
+  align-items: start;
+}
+
+.tour-page .tour-intro-heading {
+  min-width: 0;
+}
+
+.tour-page .tour-kicker {
+  display: block;
+  margin-bottom: 22px;
+
+  color: #a0804e;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2.8px;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.tour-page .tour-intro-heading h2 {
+  margin: 0;
+  color: #20231f;
+
+  font-size: clamp(36px, 4.5vw, 58px);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -2px;
+}
+
+.tour-page .tour-intro-content {
+  min-width: 0;
+  max-width: 620px;
+}
+
+.tour-page .tour-intro-lead {
+  margin: 0 0 25px;
+
+  color: #292c26;
+  font-size: clamp(19px, 2vw, 23px);
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.tour-page .tour-intro-content p:not(.tour-intro-lead) {
+  margin: 0 0 20px;
+
+  color: #707168;
+  font-size: 15px;
+  line-height: 1.95;
+}
+
+.tour-page .tour-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 22px;
+
+  margin-top: 15px;
+  padding-bottom: 9px;
+
+  border-bottom: 1px solid #a0804e;
+
+  color: #292c26;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+  text-decoration: none;
+
+  transition: color 0.25s ease;
+}
+
+.tour-page .tour-text-link span {
+  color: #a0804e;
+  font-size: 17px;
+}
+
+.tour-page .tour-text-link:hover {
+  color: #a0804e;
 }
 
 
 /* =========================================
-   MOTOLAND ADVENTURE - RESPONSIVE SPACING
+   RIDING SUPPORT SECTION
 ========================================= */
 
-/* Main page */
-.tour-page {
+.tour-page .tour-support {
   width: 100%;
-  overflow: hidden;
-  background: #fff;
+  padding: 100px 6%;
+
+  background: #f3f2ee;
+  box-sizing: border-box;
 }
 
-/* Consistent horizontal spacing */
-.tour-page .section-pad,
-.tour-page .tour-overview,
-.tour-page .tour-introduction,
-.tour-page .tour-map-section,
-.tour-page .tour-pricing,
-.tour-page .tour-inclusions,
-.tour-page .tour-booking-cta,
-.tour-page .tour-faq {
+.tour-page .tour-support-inner {
   width: 100%;
-  padding-left: clamp(20px, 5vw, 80px);
-  padding-right: clamp(20px, 5vw, 80px);
-}
-
-/* Keep content centred on large screens */
-.tour-page .section-pad > *,
-.tour-page .tour-overview-grid,
-.tour-page .tour-map-box,
-.tour-page .pricing-grid,
-.tour-page .inclusion-grid,
-.tour-page .itinerary-list {
   max-width: 1240px;
-  margin-left: auto;
-  margin-right: auto;
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: clamp(40px, 7vw, 110px);
+
+  align-items: start;
 }
 
-/* Section vertical spacing */
-.tour-page .section-pad {
-  padding-top: clamp(55px, 7vw, 100px);
-  padding-bottom: clamp(55px, 7vw, 100px);
+.tour-page .tour-support-inner > div {
+  min-width: 0;
 }
 
-.tour-page .tour-overview {
-  padding-top: 35px;
-  padding-bottom: 35px;
+.tour-page .tour-support-inner h2 {
+  margin: 0;
+
+  color: #20231f;
+  font-size: clamp(35px, 4.2vw, 54px);
+  font-weight: 600;
+  line-height: 1.13;
+  letter-spacing: -1.8px;
 }
 
-.tour-page .tour-introduction,
-.tour-page .tour-map-section,
-.tour-page .tour-pricing,
-.tour-page .tour-inclusions,
-.tour-page .tour-faq {
-  padding-top: clamp(50px, 6vw, 85px);
-  padding-bottom: clamp(50px, 6vw, 85px);
+.tour-page .tour-support-content {
+  max-width: 620px;
 }
 
-/* Hero */
-.tour-page .tour-hero {
-  width: 100%;
-  min-height: clamp(520px, 70vh, 760px);
+.tour-page .tour-support-content p {
+  margin: 0 0 27px;
+
+  color: #707168;
+  font-size: 15px;
+  line-height: 1.95;
+}
+
+.tour-page .tour-support-content ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 19px 30px;
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.tour-page .tour-support-content li {
   position: relative;
+  padding-left: 23px;
+
+  color: #42443d;
+  font-size: 13px;
+  line-height: 1.8;
 }
 
-.tour-page .tour-hero-content {
-  width: min(100% - 40px, 1200px);
-  margin-inline: auto;
-  padding: 100px 0;
+.tour-page .tour-support-content li::before {
+  content: "✓";
+
+  position: absolute;
+  left: 0;
+  top: 0;
+
+  color: #a0804e;
+  font-weight: 700;
 }
 
-/* Overview */
-.tour-page .tour-overview-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 20px;
-}
-
-/* Introduction */
-.tour-page .tour-introduction > * {
-  max-width: 900px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-/* Itinerary */
-.tour-page .itinerary-list {
-  display: flex;
-  flex-direction: column;
-  gap: 30px;
-}
-
-.tour-page .itinerary-card {
-  display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  gap: clamp(22px, 4vw, 48px);
-  align-items: center;
-  padding: clamp(18px, 3vw, 30px);
-  border-radius: 16px;
-}
-
-.tour-page .itinerary-image {
-  width: 100%;
-  min-width: 0;
-  overflow: hidden;
-  border-radius: 12px;
-}
-
-.tour-page .itinerary-content {
-  min-width: 0;
-}
-
-/* Pricing */
-.tour-page .pricing-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 28px;
-}
-
-/* Inclusions */
-.tour-page .inclusion-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-}
-
-/* Map */
-.tour-page .tour-map-box {
-  width: 100%;
-  overflow: hidden;
-  border-radius: 16px;
-}
-
-/* FAQ */
-.tour-page .faq-item {
-  max-width: 950px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-/* Final CTA */
-.tour-page .tour-final-cta {
-  padding: clamp(55px, 7vw, 100px) 20px;
-}
 
 /* =========================================
    TABLET RESPONSIVE
 ========================================= */
 
 @media (max-width: 900px) {
-  .tour-page .tour-overview-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  .tour-page .tour-introduction,
+  .tour-page .tour-support {
+    padding: 80px 5%;
   }
 
-  .tour-page .itinerary-card {
-    grid-template-columns: 1fr;
-    gap: 22px;
+  .tour-page .tour-intro-inner,
+  .tour-page .tour-support-inner {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
   }
 
-  .tour-page .itinerary-image {
-    min-height: 280px;
+  .tour-page .tour-intro-heading h2 {
+    font-size: clamp(34px, 5vw, 46px);
   }
 
-  .tour-page .pricing-grid,
-  .tour-page .inclusion-grid {
-    gap: 18px;
-  }
-
-  .tour-page .tour-hero-content {
-    padding: 80px 0;
+  .tour-page .tour-support-inner h2 {
+    font-size: clamp(33px, 4.5vw, 44px);
   }
 }
+
 
 /* =========================================
    MOBILE RESPONSIVE
 ========================================= */
 
-@media (max-width: 600px) {
-  .tour-page .section-pad,
-  .tour-page .tour-overview,
+@media (max-width: 650px) {
+
   .tour-page .tour-introduction,
-  .tour-page .tour-map-section,
-  .tour-page .tour-pricing,
-  .tour-page .tour-inclusions,
-  .tour-page .tour-booking-cta,
-  .tour-page .tour-faq {
-    padding-left: 18px;
-    padding-right: 18px;
+  .tour-page .tour-support {
+    padding: 65px 24px;
   }
 
-  .tour-page .section-pad {
-    padding-top: 52px;
-    padding-bottom: 52px;
-  }
-
-  .tour-page .tour-overview {
-    padding-top: 22px;
-    padding-bottom: 22px;
-  }
-
-  .tour-page .tour-overview-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-  }
-
-  .tour-page .tour-hero {
-    min-height: 560px;
-  }
-
-  .tour-page .tour-hero-content {
-    width: calc(100% - 36px);
-    padding: 75px 0;
-  }
-
-  .tour-page .tour-hero-buttons {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 12px;
-  }
-
-  .tour-page .tour-hero-buttons .tour-btn-primary,
-  .tour-page .tour-hero-buttons .tour-btn-outline {
-    width: 100%;
-    justify-content: center;
-    text-align: center;
-  }
-
-  .tour-page .itinerary-list {
-    gap: 20px;
-  }
-
-  .tour-page .itinerary-card {
-    padding: 16px;
-    gap: 18px;
-  }
-
-  .tour-page .itinerary-image {
-    min-height: 220px;
-  }
-
-  .tour-page .pricing-grid,
-  .tour-page .inclusion-grid {
+  .tour-page .tour-intro-inner,
+  .tour-page .tour-support-inner {
     grid-template-columns: 1fr;
+    gap: 30px;
   }
 
-  .tour-page .tour-map-box {
-    border-radius: 10px;
+  .tour-page .tour-kicker {
+    margin-bottom: 16px;
+    font-size: 9px;
+    letter-spacing: 2px;
   }
 
-  .tour-page .tour-final-cta {
-    padding: 55px 18px;
+  .tour-page .tour-intro-heading h2 {
+    font-size: clamp(34px, 9vw, 43px);
+    line-height: 1.13;
+    letter-spacing: -1.3px;
+  }
+
+  .tour-page .tour-intro-lead {
+    margin-bottom: 20px;
+    font-size: 19px;
+    line-height: 1.55;
+  }
+
+  .tour-page .tour-intro-content p:not(.tour-intro-lead),
+  .tour-page .tour-support-content p {
+    font-size: 14px;
+    line-height: 1.85;
+  }
+
+  .tour-page .tour-text-link {
+    margin-top: 10px;
+    font-size: 9px;
+  }
+
+  .tour-page .tour-support-inner h2 {
+    font-size: clamp(34px, 8vw, 42px);
+    line-height: 1.15;
+    letter-spacing: -1.2px;
+  }
+
+  .tour-page .tour-support-content ul {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .tour-page .tour-support-content li {
+    font-size: 13px;
   }
 }
+
 
 /* =========================================
    SMALL MOBILE
 ========================================= */
 
 @media (max-width: 380px) {
-  .tour-page .section-pad,
-  .tour-page .tour-overview,
+
   .tour-page .tour-introduction,
-  .tour-page .tour-map-section,
-  .tour-page .tour-pricing,
-  .tour-page .tour-inclusions,
-  .tour-page .tour-booking-cta,
-  .tour-page .tour-faq {
-    padding-left: 14px;
-    padding-right: 14px;
+  .tour-page .tour-support {
+    padding: 55px 19px;
   }
 
-  .tour-page .tour-overview-grid {
-    gap: 9px;
+  .tour-page .tour-intro-heading h2 {
+    font-size: 32px;
   }
 
-  .tour-page .itinerary-card {
-    padding: 12px;
-  }
-}
-
-
-/* =========================================
-   TEXT-ONLY ITINERARY DESIGN
-========================================= */
-
-.tour-page .itinerary-list {
-  max-width: 1050px;
-  margin: 45px auto 0;
-  display: flex;
-  flex-direction: column;
-  gap: 22px;
-}
-
-.tour-page .itinerary-card {
-  display: block;
-  width: 100%;
-  padding: clamp(22px, 4vw, 38px);
-  background: #f7f7f5;
-  border: 1px solid #e8e8e3;
-  border-radius: 12px;
-  transition: transform 0.25s ease,
-              box-shadow 0.25s ease;
-}
-
-.tour-page .itinerary-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
-}
-
-.tour-page .itinerary-content {
-  width: 100%;
-  max-width: 900px;
-}
-
-.tour-page .itinerary-day {
-  display: inline-block;
-  margin-bottom: 12px;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 2px;
-  color: #a87942;
-}
-
-.tour-page .itinerary-content h3 {
-  margin-bottom: 12px;
-  font-size: clamp(21px, 2.5vw, 27px);
-  line-height: 1.3;
-}
-
-.tour-page .itinerary-route {
-  font-weight: 600;
-  margin-bottom: 6px;
-}
-
-.tour-page .itinerary-distance {
-  font-size: 13px;
-  color: #a87942;
-  margin-bottom: 18px;
-}
-
-.tour-page .itinerary-content > p:not(.itinerary-route):not(.itinerary-distance) {
-  line-height: 1.8;
-  color: #555;
-}
-
-.tour-page .itinerary-content ul {
-  margin-top: 18px;
-  padding-left: 20px;
-  line-height: 1.9;
-}
-
-.tour-page .itinerary-content li {
-  padding-left: 4px;
-  color: #444;
-}
-
-/* Mobile itinerary */
-@media (max-width: 600px) {
-  .tour-page .itinerary-list {
-    margin-top: 28px;
-    gap: 16px;
+  .tour-page .tour-support-inner h2 {
+    font-size: 32px;
   }
 
-  .tour-page .itinerary-card {
-    padding: 22px 18px;
-  }
-
-  .tour-page .itinerary-content h3 {
-    font-size: 21px;
-  }
-
-  .tour-page .itinerary-content ul {
-    padding-left: 18px;
-  }
 }
+
 
