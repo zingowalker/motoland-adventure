@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import "./tour.css";
 import ItineraryExplorer from "./ItineraryExplorer";
-import TourRouteMap from "./TourRouteMap";
+import TourMapLoader from "./TourMapLoader";
 
 export const metadata: Metadata = {
   title: "7-Day Ladakh Motorcycle Tour | Guided Himalayan Expedition",
@@ -362,7 +362,8 @@ export default function SevenDayLadakhTour() {
           <ItineraryExplorer itinerary={itinerary} />
         </div>
       </section>
-      <TourRouteMap />
+      
+      <TourMapLoader />
 
       {/* INCLUSIONS */}
       <section className="tour-inclusions">
