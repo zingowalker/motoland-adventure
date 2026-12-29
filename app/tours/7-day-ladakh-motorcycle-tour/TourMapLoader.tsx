@@ -2,6 +2,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import "./TourRouteMap.tsx";
 
 const TourRouteMap = dynamic(
   () => import("./TourRouteMap"),

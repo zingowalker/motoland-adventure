@@ -8,7 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "",
     // "/motorcycle-tours",
     "/about-ladakh",
-    // "/7-day-ladakh-motorcycle-tour",
+    "/7-day-ladakh-motorcycle-tour",
     // "/11-day-ladakh-motorcycle-tour",
     // "/leh-to-zanskar-motorcycle-tour",
     // "/private-motorcycle-tours",

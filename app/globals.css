@@ -1482,3 +1482,495 @@ body {
     width: 100%;
   }
 }
+
+
+
+/* =====================================
+   MOTOLAND ADVENTURE FOOTER
+   BACKGROUND IMAGE DESIGN
+===================================== */
+
+.site-footer {
+  position: relative;
+  width: 100%;
+  background: #101211;
+  color: #fff;
+  overflow: hidden;
+}
+
+/* FOOTER HERO */
+
+.footer-hero {
+  position: relative;
+  min-height: 600px;
+  display: flex;
+  align-items: center;
+  isolation: isolate;
+  background: #101211;
+  overflow: hidden;
+}
+
+/* Background image with transparency */
+
+.footer-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+
+  background-image: url("/images/motoland-convoy.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  opacity: 0.48;
+}
+
+/* Dark overlay for text readability */
+
+.footer-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(8, 12, 11, 0.88),
+      rgba(8, 12, 11, 0.48) 65%,
+      rgba(8, 12, 11, 0.20)
+    ),
+    linear-gradient(
+      0deg,
+      #101211 0%,
+      transparent 45%
+    );
+}
+
+.footer-hero-overlay {
+  display: none;
+}
+
+.footer-hero-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1250px;
+  margin: 0 auto;
+  padding: 100px 40px;
+}
+
+.footer-eyebrow {
+  display: block;
+  color: #d68b45;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-bottom: 22px;
+}
+
+.footer-hero-content h2 {
+  max-width: 750px;
+  font-size: clamp(42px, 6vw, 82px);
+  line-height: 1.02;
+  font-weight: 900;
+  letter-spacing: -2px;
+  color: #fff;
+  margin: 0 0 25px;
+}
+
+.footer-hero-content p {
+  max-width: 530px;
+  font-size: 16px;
+  line-height: 1.8;
+  color: rgba(255,255,255,0.88);
+  margin-bottom: 32px;
+}
+
+.footer-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  padding: 17px 25px;
+  background: #d68b45;
+  color: #111;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  transition: 0.3s ease;
+}
+
+.footer-cta:hover {
+  background: #fff;
+  transform: translateY(-3px);
+}
+
+/* MAIN FOOTER */
+
+.footer-main {
+  position: relative;
+  isolation: isolate;
+  background: #101211;
+  padding: 80px 40px 0;
+  overflow: hidden;
+}
+
+/* Subtle transparent image behind footer text */
+
+.footer-main::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+
+  background-image: url("/images/motoland-convoy.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  opacity: 0.13;
+}
+
+.footer-main::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(12, 16, 14, 0.76);
+  pointer-events: none;
+}
+
+.footer-container {
+  position: relative;
+  max-width: 1250px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1.1fr;
+  gap: 65px;
+  padding-bottom: 75px;
+}
+
+.site-footer .footer-column h3 {
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  margin: 0 0 25px;
+  color: #fff;
+}
+
+.site-footer .footer-column h4 {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #d68b45;
+  margin: 8px 0 28px;
+}
+
+.site-footer .footer-description,
+.site-footer .footer-column > p {
+  font-size: 14px;
+  line-height: 1.9;
+  color: #c0c4be;
+  margin-bottom: 22px;
+}
+
+.site-footer .footer-contact {
+  margin: 12px 0;
+  font-size: 13px;
+}
+
+.site-footer .footer-contact a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.site-footer .footer-column ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.site-footer .footer-column ul li {
+  margin-bottom: 17px;
+}
+
+.site-footer .footer-column ul li a {
+  color: #c0c4be;
+  font-size: 14px;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+.site-footer .footer-column ul li a:hover,
+.site-footer .footer-contact a:hover {
+  color: #d68b45;
+}
+
+/* CONTACT LINK */
+
+.footer-contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: #d68b45;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  margin: 12px 0 25px;
+}
+
+.footer-contact-link:hover {
+  color: #fff;
+}
+
+/* SOCIAL LINKS */
+
+.site-footer .footer-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.site-footer .footer-socials a {
+  color: #c0c4be;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-decoration: none;
+}
+
+.site-footer .footer-socials a:hover {
+  color: #d68b45;
+}
+
+/* BRAND STATEMENT */
+
+.site-footer .footer-brand {
+  position: relative;
+  max-width: 1250px;
+  margin: 0 auto;
+  padding: 50px 0;
+  border-top: 1px solid rgba(255,255,255,0.12);
+  border-bottom: 1px solid rgba(255,255,255,0.12);
+  text-align: center;
+}
+
+.site-footer .footer-brand h2 {
+  color: #fff;
+  font-size: clamp(22px, 3.5vw, 43px);
+  font-weight: 900;
+  letter-spacing: -1px;
+  margin: 0 0 15px;
+}
+
+.site-footer .footer-brand p {
+  color: #d68b45;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin: 0;
+}
+
+/* BOTTOM FOOTER */
+
+.site-footer .footer-bottom {
+  position: relative;
+  max-width: 1250px;
+  margin: 0 auto;
+  min-height: 95px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  border-top: none;
+  padding: 0;
+}
+
+.site-footer .footer-bottom p,
+.site-footer .footer-legal a {
+  color: #a3a9a2;
+  font-size: 11px;
+  text-decoration: none;
+}
+
+.site-footer .footer-legal {
+  display: flex;
+  gap: 25px;
+}
+
+.site-footer .footer-legal a:hover {
+  color: #d68b45;
+}
+
+.site-footer .footer-location {
+  letter-spacing: 1px;
+}
+
+/* TABLET */
+
+@media (max-width: 1024px) {
+  .footer-container {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 50px;
+  }
+
+  .footer-hero {
+    min-height: 520px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .footer-hero {
+    min-height: 500px;
+  }
+
+  .footer-hero::before {
+    background-position: 58% center;
+    opacity: 0.42;
+  }
+
+  .footer-hero-content {
+    padding: 80px 24px;
+  }
+
+  .footer-hero-content h2 {
+    font-size: 43px;
+    letter-spacing: -1px;
+  }
+
+  .footer-hero-content p {
+    font-size: 14px;
+  }
+
+  .footer-main {
+    padding: 60px 24px 0;
+  }
+
+  .footer-main::before {
+    opacity: 0.10;
+  }
+
+  .footer-container {
+    grid-template-columns: 1fr;
+    gap: 38px;
+    padding-bottom: 50px;
+  }
+
+  .site-footer .footer-column h3 {
+    font-size: 26px;
+  }
+
+  .site-footer .footer-brand {
+    padding: 38px 10px;
+  }
+
+  .site-footer .footer-brand h2 {
+    font-size: 25px;
+    line-height: 1.3;
+  }
+
+  .site-footer .footer-brand p {
+    font-size: 9px;
+    line-height: 1.8;
+  }
+
+  .site-footer .footer-bottom {
+    padding: 25px 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .site-footer .footer-legal {
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+}
+
+
+/* Responsive site chrome — Motoland Adventure */
+.site-header .nav-wrap {
+  width: 100%;
+  max-width: calc(var(--content-width) + 2 * var(--page-gutter));
+  padding-inline: var(--page-gutter);
+  gap: 24px;
+}
+.header-logo, .footer-logo {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  min-width: 0;
+}
+.site-logo-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+.header-logo {
+  width: clamp(180px, 19vw, 245px);
+  max-width: 75%;
+  padding: 4px 8px;
+  background: #e8e6de;
+  border-radius: 4px;
+}
+.header-logo .site-logo-image { max-height: 60px; }
+.site-header .nav-links { gap: clamp(14px, 2vw, 34px); }
+.site-header .nav-links a { white-space: nowrap; }
+.site-header .mobile-toggle { flex-shrink: 0; cursor: pointer; }
+.site-footer, .site-footer .footer-main { background: #3d413e; }
+.site-footer .footer-main { padding-inline: var(--page-gutter); }
+.site-footer .footer-main::after { background: rgba(24, 28, 25, 0.12); }
+.site-footer .footer-main::before { opacity: 0.10; }
+.site-footer .footer-container {
+  max-width: var(--content-width);
+  grid-template-columns: minmax(0, 1.5fr) repeat(2, minmax(0, 1fr)) minmax(0, 1.1fr);
+  gap: clamp(24px, 3.5vw, 55px);
+  align-items: start;
+}
+.site-footer .footer-column { min-width: 0; overflow-wrap: anywhere; }
+.footer-logo {
+  width: 245px;
+  max-width: 100%;
+  background: #e8e6de;
+  border-radius: 4px;
+  padding: 8px 12px;
+  margin: 0 0 20px;
+}
+.site-footer .footer-description { margin-top: 0; }
+.site-footer .footer-column h4 { color: #f2b47e; }
+.site-footer .footer-description,
+.site-footer .footer-column > p,
+.site-footer .footer-column ul li a,
+.site-footer .footer-socials a { color: #e1e3df; }
+.site-footer .footer-contact-link,
+.site-footer .footer-brand p { color: #f2b47e; }
+.site-footer .footer-bottom p,
+.site-footer .footer-legal a { color: #d5d8d3; }
+.site-footer .footer-brand, .site-footer .footer-bottom { max-width: var(--content-width); }
+.site-footer .footer-bottom { flex-wrap: wrap; padding-block: 20px; }
+@media (max-width: 1100px) {
+  .site-header .mobile-toggle { display: grid; place-items: center; width: 44px; height: 44px; }
+  .site-header .nav-links {
+    display: none; position: absolute; top: 100%; left: 0; right: 0;
+    background: #171b19; padding: 25px var(--page-gutter);
+    flex-direction: column; align-items: stretch; gap: 22px;
+  }
+  .site-header .nav-links.nav-open { display: flex; }
+  .site-header .nav-cta { justify-content: space-between; }
+  .site-footer .footer-container { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px; }
+}
+@media (max-width: 600px) {
+  .header-logo { width: 180px; }
+  .header-logo .site-logo-image { max-height: 52px; }
+  .site-header .nav-wrap { gap: 12px; }
+  .site-footer .footer-container { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+  .footer-logo { width: 220px; }
+  .site-footer .footer-main { padding-top: 45px; }
+  .site-footer .footer-bottom { align-items: flex-start; }
+}

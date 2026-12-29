@@ -147,32 +147,32 @@ const exclusions = [
   "Any service not specifically mentioned under inclusions",
 ];
 
-const highlights = [
-  {
-    number: "01",
-    title: "Khardung La Pass",
-    description:
-      "Ride through one of Ladakh's most iconic high-altitude mountain passes.",
-  },
-  {
-    number: "02",
-    title: "Nubra Valley",
-    description:
-      "Discover dramatic desert landscapes, mountain scenery and traditional villages.",
-  },
-  {
-    number: "03",
-    title: "Turtuk Village",
-    description:
-      "Explore the distinctive Balti culture and beautiful village landscapes.",
-  },
-  {
-    number: "04",
-    title: "Pangong Lake",
-    description:
-      "Experience the spectacular blue waters of one of the Himalayas' most remarkable lakes.",
-  },
-];
+// const highlights = [
+//   {
+//     number: "01",
+//     title: "Khardung La Pass",
+//     description:
+//       "Ride through one of Ladakh's most iconic high-altitude mountain passes.",
+//   },
+//   {
+//     number: "02",
+//     title: "Nubra Valley",
+//     description:
+//       "Discover dramatic desert landscapes, mountain scenery and traditional villages.",
+//   },
+//   {
+//     number: "03",
+//     title: "Turtuk Village",
+//     description:
+//       "Explore the distinctive Balti culture and beautiful village landscapes.",
+//   },
+//   {
+//     number: "04",
+//     title: "Pangong Lake",
+//     description:
+//       "Experience the spectacular blue waters of one of the Himalayas' most remarkable lakes.",
+//   },
+// ];
 
 const faqs = [
   {
@@ -324,7 +324,7 @@ export default function SevenDayLadakhTour() {
       </section>
 
       {/* HIGHLIGHTS */}
-      <section className="tour-highlights">
+      {/* <section className="tour-highlights">
         <div className="tour-container">
           <div className="tour-section-heading">
             <span className="tour-kicker">THE ROUTE HIGHLIGHTS</span>
@@ -335,7 +335,7 @@ export default function SevenDayLadakhTour() {
             </p>
           </div>
 
-          <div className="tour-highlight-grid">
+          {/* <div className="tour-highlight-grid">
             {highlights.map((item) => (
               <article className="tour-highlight-card" key={item.number}>
                 <span>{item.number}</span>
@@ -343,9 +343,9 @@ export default function SevenDayLadakhTour() {
                 <p>{item.description}</p>
               </article>
             ))}
-          </div>
+          </div> 
         </div>
-      </section>
+      </section> */}
 
       {/* ITINERARY */}
       <section className="tour-itinerary" id="itinerary">

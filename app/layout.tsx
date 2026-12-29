@@ -1,59 +1,117 @@
+
 import type { Metadata } from "next";
 import "./globals.css";
 import { SiteHeader, SiteFooter } from "./site-chrome";
 import BusinessSchema from "./components/business-schema";
 
+const siteUrl = "https://www.motolandadventure.com";
+
+const siteName = "Motoland Adventure";
+
+const siteTitle =
+  "Ladakh Motorcycle Tours 2027 | Motoland Adventure";
+
+const siteDescription =
+  "Join guided Ladakh motorcycle tours with Motoland Adventure, a Leh-based tour operator. Ride the Royal Enfield Himalayan 450 through Nubra Valley, Pangong Lake and Zanskar.";
+
+const ogImage = "/images/seo/ladakh-motorcycle-tours-og.jpg";
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.motolandadventure.com"),
+  metadataBase: new URL(siteUrl),
+
+  applicationName: siteName,
+
   title: {
-    default: "Ladakh Motorcycle Tours 2027 | Motoland Adventure",
+    default: siteTitle,
     template: "%s | Motoland Adventure",
   },
-  description:
-    "Explore Ladakh on guided motorcycle tours with Motoland Adventure. Discover Nubra Valley, Pangong Lake, Zanskar on a Royal Enfield Himalayan 450.",
-  alternates: {
-    canonical: "/",
-  },
-    keywords: [
-    "motorcycle tours in Leh Ladakh",
-    "Ladakh bike trip operator",
-    "Royal Enfield Ladakh tour",
-    "Leh to Zanskar motorcycle tour",
-    "Himalayan motorcycle expedition",
-  ],
+
+  description: siteDescription,
+
+  authors: [{ name: siteName, url: siteUrl }],
+
+  creator: siteName,
+
+  publisher: siteName,
+
   icons: {
-    icon: "/favicon.ico",
-    apple: "/apple-icon.png",
-  },
-  openGraph: {
-    title: "Ladakh Motorcycle Tours | Motoland Adventure",
-    description:
-      "Discover guided motorcycle expeditions across Ladakh and the Himalayas.",
-      url: "https://motolandadventure.com",
-    siteName: "Motoland Adventure",
-    locale: "en_IN",
-    type: "website",
-    images: [
+    icon: [
       {
-        url: "/images/og-image.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Motoland Adventure – Motorcycle Tours in Leh Ladakh",
+        url: "/favicon/favicon-16x16.webp",
+        sizes: "16x16",
+        type: "image/webp",
+      },
+      {
+        url: "/favicon/favicon-32x32.webp",
+        sizes: "32x32",
+        type: "image/webp",
+      },
+      {
+        url: "/favicon/android-chrome-192x192.webp",
+        sizes: "192x192",
+        type: "image/webp",
+      },
+    ],
+
+    shortcut: "/favicon/favicon-32x32.webp",
+
+    apple: [
+      {
+        url: "/favicon/apple-touch-icon.png",
+        sizes: "180x180",
+        type: "image/png",
       },
     ],
   },
+
+  manifest: "/manifest.webmanifest",
+
+  openGraph: {
+    title: siteTitle,
+    description: siteDescription,
+    siteName: siteName,
+    locale: "en_IN",
+    type: "website",
+
+    images: [
+      {
+        url: ogImage,
+        width: 1200,
+        height: 630,
+        alt: "Guided motorcycle expedition through the Himalayan mountains of Ladakh with Motoland Adventure",
+        type: "image/jpeg",
+      },
+    ],
+  },
+
+  twitter: {
+    card: "summary_large_image",
+    title: siteTitle,
+    description: siteDescription,
+    images: [ogImage],
+  },
+
   robots: {
     index: true,
     follow: true,
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Motoland Adventure | Motorcycle Tours in Leh Ladakh",
-    description: "Ride. Explore. Discover. Explore Ladakh by motorcycle.",
-    images: ["/images/og-image.jpg"],
-  },
-};
 
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+
+  formatDetection: {
+    telephone: false,
+    email: false,
+    address: false,
+  },
+
+  category: "Travel and Adventure Tourism",
+};
 
 export default function RootLayout({
   children,

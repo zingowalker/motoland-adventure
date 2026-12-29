@@ -10,6 +10,28 @@ import {
   ShieldCheck,
 } from "lucide-react";
 
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "/",
+  },
+
+  openGraph: {
+    url: "/",
+    title: "Ladakh Motorcycle Tours 2027 | Motoland Adventure",
+    description:
+      "Guided motorcycle expeditions across Ladakh, Zanskar and the Indian Himalayas.",
+    images: [
+      {
+        url: "/images/seo/ladakh-motorcycle-tours-og.jpg",
+        width: 1200,
+        height: 630,
+      },
+    ],
+  },
+};
+
 const tours = [
   {
     num: "01",
@@ -18,8 +40,7 @@ const tours = [
     days: "7 DAYS",
     route: "Leh · Nubra · Pangong · Leh",
     tag: "THE CLASSIC",
-    image:
-      "/images/epicmotorbiketour.png",
+    image: "/images/epicmotorbiketour.png",
     desc: "Experience the best of Ladakh on a 7-day motorcycle adventure featuring scenic mountain routes, iconic high-altitude passes, cultural discoveries, and professional local tour support.",
   },
   {
@@ -29,8 +50,7 @@ const tours = [
     days: "11 DAYS",
     route: "Leh · Zanskar · Keylong · Tso Moriri · Hanle · Umling La · Leh",
     tag: "THE REMOTE ROUTE",
-    image:
-      "/images/uminglabiketour.png",
+    image: "/images/uminglabiketour.png",
     desc: "Experience an unforgettable 11-day Ladakh motorcycle tour through the mighty Himalayas, conquering legendary mountain passes, exploring remote valleys, and discovering the breathtaking beauty of Ladakh.",
   },
   {
@@ -38,10 +58,10 @@ const tours = [
     name: "Manali Leh Srinagar Bike Tour",
     href: "/tours/12-day-manali-leh-srinagar-bike-tour",
     days: "12 DAYS",
-    route: "Manali · Keylong · Sarchu · Leh · Nubra · Pangong · Kargil · Srinagar",
+    route:
+      "Manali · Keylong · Sarchu · Leh · Nubra · Pangong · Kargil · Srinagar",
     tag: "THE ULTIMATE EXPEDITION",
-    image:
-      "/images/zanskarmotorbiketour.png",
+    image: "/images/zanskarmotorbiketour.png",
     desc: "Planning your first Himalayan ride? Our guided Manali Leh Srinagar bike tour is built for both experienced and first-time Himalayan riders, with a well-paced route, acclimatization time, experienced guides, and a support vehicle and mechanic to help along the way.",
   },
 ];
@@ -60,11 +80,7 @@ export default function Home() {
             <br />
             <em>TOURS,</em> <span>LADAKH.</span>
           </h1>
-          {/* <p>
-            Some journeys change your perspective.
-            <br />
-            This one changes your altitude.
-          </p> */}
+
           <div className="hero-actions">
             <Link href="/tours" className="button button-orange">
               EXPLORE EXPEDITIONS <ArrowUpRight size={17} />
@@ -81,7 +97,6 @@ export default function Home() {
             SCROLL TO EXPLORE <ArrowDown size={14} />
           </span>
         </div>
-        {/* <div className="hero-index">01 / 04</div> */}
       </section>
       <section className="intro section-pad">
         <div className="section-kicker">THE CALL OF THE MOUNTAINS</div>
@@ -108,7 +123,7 @@ export default function Home() {
           </div>
         </div>
         <div className="stat-strip">
-        <div>
+          <div>
             <strong>LEH</strong>
             <span>LOCALLY BASED</span>
           </div>
@@ -164,38 +179,38 @@ export default function Home() {
           ))}
         </div> */}
         <div className="tour-grid">
-  {tours.map((t) => (
-    <article className="tour-card" key={t.num}>
-      <Link href={t.href} className="tour-image">
-        <Image
-          src={t.image}
-          alt={`${t.name} motorcycle expedition in Ladakh`}
-          fill
-          sizes="(max-width: 800px) 100vw, 33vw"
-        />
-        <span className="tour-number">{t.num}</span>
-        <span className="tour-tag">{t.tag}</span>
-      </Link>
+          {tours.map((t) => (
+            <article className="tour-card" key={t.num}>
+              <Link href={t.href} className="tour-image">
+                <Image
+                  src={t.image}
+                  alt={`${t.name} motorcycle expedition in Ladakh`}
+                  fill
+                  sizes="(max-width: 800px) 100vw, 33vw"
+                />
+                <span className="tour-number">{t.num}</span>
+                <span className="tour-tag">{t.tag}</span>
+              </Link>
 
-      <div className="tour-info">
-        <div className="tour-meta">
-          <span>{t.days}</span>
-          <span>{t.route}</span>
+              <div className="tour-info">
+                <div className="tour-meta">
+                  <span>{t.days}</span>
+                  <span>{t.route}</span>
+                </div>
+
+                <h3>
+                  <Link href={t.href}>{t.name}</Link>
+                </h3>
+
+                <p>{t.desc}</p>
+
+                <Link href={t.href} className="card-link">
+                  EXPLORE THIS EXPEDITION <ArrowUpRight size={15} />
+                </Link>
+              </div>
+            </article>
+          ))}
         </div>
-
-        <h3>
-          <Link href={t.href}>{t.name}</Link>
-        </h3>
-
-        <p>{t.desc}</p>
-
-        <Link href={t.href} className="card-link">
-          EXPLORE THIS EXPEDITION <ArrowUpRight size={15} />
-        </Link>
-      </div>
-    </article>
-  ))}
-</div>
       </section>
       <section className="manifesto">
         <div className="manifesto-bg" />
@@ -255,128 +270,93 @@ export default function Home() {
         </div>
       </section>
 
-{/* 05 — OFFICIAL RECOGNITION & MEMBERSHIPS */}
+      {/* 05 — OFFICIAL RECOGNITION & MEMBERSHIPS */}
 
-<section className="recognition-section" id="recognition">
-  <div className="recognition-container">
+      <section className="recognition-section" id="recognition">
+        <div className="recognition-container">
+          <div className="recognition-heading">
+            <span className="recognition-eyebrow">TRUST & CREDIBILITY</span>
 
-    <div className="recognition-heading">
-      <span className="recognition-eyebrow">
-        TRUST & CREDIBILITY
-      </span>
+            <h2>
+              Recognised. Connected. <span>Local.</span>
+            </h2>
 
-      <h2>
-        Recognised. Connected. <span>Local.</span>
-      </h2>
-
-      <p>
-        Proudly rooted in Ladakh, connected with the
-        local tourism industry and committed to
-        responsible Himalayan adventures.
-      </p>
-    </div>
-
-    <div className="recognition-grid">
-
-      {/* LADAKH TOURISM */}
-
-      <div className="recognition-card">
-        <div className="recognition-logo">
-          <img
-            src="/images/trust/ladakh-tourism.png"
-            alt="Ladakh Tourism logo"
-          />
-        </div>
-
-        <div className="recognition-info">
-          <span className="recognition-label">
-            OFFICIAL REGISTRATION
-          </span>
-
-          <h3>Registered with Ladakh Tourism</h3>
-
-          <p>
-            Department of Tourism, Union Territory of Ladakh.
-          </p>
-        </div>
-      </div>
-
-      {/* ALTOA */}
-
-      <div className="recognition-card">
-        <div className="recognition-logo">
-          <img
-            src="/images/trust/altoa.png"
-            alt="ALTOA association logo"
-          />
-        </div>
-
-        <div className="recognition-info">
-          <span className="recognition-label">
-            INDUSTRY ASSOCIATION
-          </span>
-
-          <h3>Member of ALTOA</h3>
-
-          <p>
-            All Ladakh Tour Operators Association.
-          </p>
-        </div>
-      </div>
-
-      {/* LBCL */}
-
-      <div className="recognition-card">
-        <div className="recognition-logo">
-          <img
-            src="/images/trust/lbrcl.png"
-            alt="LBCL cooperative logo"
-          />
-        </div>
-
-        <div className="recognition-info">
-          <span className="recognition-label">
-            CO-OPERATIVE MEMBERSHIP
-          </span>
-
-          <h3>Member of LBCL</h3>
-
-          <p>
-            Ladakh Bike Rental Co-operative Limited.
-          </p>
-        </div>
-      </div>
-
-    </div>
-
-    <div className="recognition-footer">
-      <span className="recognition-line"></span>
-
-      <p>PROUDLY ROOTED IN LEH, LADAKH, INDIA</p>
-
-      <span className="recognition-line"></span>
-    </div>
-
-  </div>
-</section>
-
-      <section className="cta-band">
-        <div>
-          <div className="section-kicker light">
-            YOUR 2027 HIMALAYAN STORY STARTS HERE
+            <p>
+              Proudly rooted in Ladakh, connected with the local tourism
+              industry and committed to responsible Himalayan adventures.
+            </p>
           </div>
-          <h2>
-            READY TO FIND
-            <br />
-            <em>YOUR ROAD?</em>
-          </h2>
+
+          <div className="recognition-grid">
+            {/* LADAKH TOURISM */}
+
+            <div className="recognition-card">
+              <div className="recognition-logo">
+                <img
+                  src="/images/trust/ladakh-tourism.png"
+                  alt="Ladakh Tourism logo"
+                />
+              </div>
+
+              <div className="recognition-info">
+                <span className="recognition-label">OFFICIAL REGISTRATION</span>
+
+                <h3>Registered with Ladakh Tourism</h3>
+
+                <p>Department of Tourism, Union Territory of Ladakh.</p>
+              </div>
+            </div>
+
+            {/* ALTOA */}
+
+            <div className="recognition-card">
+              <div className="recognition-logo">
+                <img
+                  src="/images/trust/altoa.png"
+                  alt="ALTOA association logo"
+                />
+              </div>
+
+              <div className="recognition-info">
+                <span className="recognition-label">INDUSTRY ASSOCIATION</span>
+
+                <h3>Member of ALTOA</h3>
+
+                <p>All Ladakh Tour Operators Association.</p>
+              </div>
+            </div>
+
+            {/* LBCL */}
+
+            <div className="recognition-card">
+              <div className="recognition-logo">
+                <img
+                  src="/images/trust/lbrcl.png"
+                  alt="LBCL cooperative logo"
+                />
+              </div>
+
+              <div className="recognition-info">
+                <span className="recognition-label">
+                  CO-OPERATIVE MEMBERSHIP
+                </span>
+
+                <h3>Member of LBCL</h3>
+
+                <p>Ladakh Bike Rental Co-operative Limited.</p>
+              </div>
+            </div>
+          </div>
+
+          <div className="recognition-footer">
+            <span className="recognition-line"></span>
+
+            <p>PROUDLY ROOTED IN LEH, LADAKH, INDIA</p>
+
+            <span className="recognition-line"></span>
+          </div>
         </div>
-        <Link href="/contact" className="button button-orange">
-          LET’S PLAN YOUR RIDE <ArrowUpRight size={17} />
-        </Link>
       </section>
     </main>
   );
 }
-
-

@@ -9,19 +9,19 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <div className="nav-wrap">
-        <Link href="/" className="brand" aria-label="Motoland Adventure home">
-          <span className="brand-mark">
-             <Image src="/images/brand/motoland-horizontal-for-dark-bg.png" alt="Motoland Adventure" width={300} height={50} />
-          </span>
+        <Link href="/" className="brand header-logo" aria-label="Motoland Adventure home">
+          <Image src="/images/brand/motolandadventurelogo.png" alt="Motoland Adventure" width={300} height={100} className="site-logo-image" priority />
         </Link>
         <button
           className="mobile-toggle"
           onClick={() => setOpen(!open)}
           aria-label="Toggle navigation"
+          aria-expanded={open}
+          aria-controls="main-navigation"
         >
           {open ? <X /> : <Menu />}
         </button>
-        <nav className={open ? "nav-links nav-open" : "nav-links"}>
+        <nav id="main-navigation" className={open ? "nav-links nav-open" : "nav-links"}>
           <Link href="/tours" onClick={() => setOpen(false)}>
             EXPEDITIONS
           </Link>
@@ -46,46 +46,121 @@ export function SiteHeader() {
     </header>
   );
 }
+
+
 export function SiteFooter() {
   return (
-    <footer className="footer">
-      <div className="footer-top">
-        <div>
-          <Link href="/" className="brand footer-brand">
-            {/* <span className="brand-mark">
-              M<span>·</span>
-            </span> */}
-            <span className="brand-name">
-              <Image src="/images/brand/motoland-horizontal-for-dark-bg.png" alt="Motoland Adventure" width={300} height={50} />
-            </span>
-          </Link>
+    <footer className="site-footer">
+
+      {/* Main Footer */}
+      <div className="footer-main">
+        <div className="footer-container">
+
+          {/* Company Information */}
+          <div className="footer-column footer-about">
+             <Link href="/" className="brand footer-logo" aria-label="Motoland Adventure home">
+              <Image src="/images/brand/motolandadventurelogo.png" alt="Motoland Adventure" width={300} height={100} className="site-logo-image" />
+            </Link>
+
+            <p className="footer-description">
+              Explore the Himalayas with Motoland Adventure.
+              Experience unforgettable motorcycle journeys,
+              breathtaking mountain roads and authentic
+              Himalayan adventures.
+            </p>
+
+            <p className="footer-contact">
+              <a href="mailto:info@motolandadventure.com">
+                hello@motolandadventure.com
+              </a>
+            </p>
+
+            <p className="footer-contact">
+              <a href="tel:+919999999999">
+                +91 8527070823
+              </a>
+            </p>
+          </div>
+
+          {/* Sitemap */}
+          <div className="footer-column">
+            <h4>EXPLORE</h4>
+
+            <ul>
+              <li><Link href="/">Home</Link></li>
+              <li><Link href="/about">About Us</Link></li>
+              <li><Link href="/itineraries">Motorcycle Tours</Link></li>
+              <li><Link href="/destinations">Destinations</Link></li>
+              <li><Link href="/gallery">Gallery</Link></li>
+              <li><Link href="/contact">Contact Us</Link></li>
+            </ul>
+          </div>
+
+          {/* Destinations */}
+          <div className="footer-column">
+            <h4>DESTINATIONS</h4>
+
+            <ul>
+              <li><Link href="/destinations/ladakh">Ladakh</Link></li>
+              <li><Link href="/destinations/nubra-valley">Nubra Valley</Link></li>
+              <li><Link href="/destinations/pangong-lake">Pangong Lake</Link></li>
+              <li><Link href="/destinations/zanskar">Zanskar Valley</Link></li>
+              <li><Link href="/destinations/kashmir">Kashmir</Link></li>
+            </ul>
+          </div>
+
+          {/* Contact */}
+          <div className="footer-column">
+            <h4>GET IN TOUCH</h4>
+
+            <p>
+              Ready to experience the Himalayas?
+              Let's plan your next adventure.
+            </p>
+
+            <Link href="/contact" className="footer-contact-link">
+              ENQUIRE NOW
+              <ArrowUpRight size={16} />
+            </Link>
+
+            <div className="footer-socials">
+              <a href="https://www.instagram.com/" target="_blank" rel="noreferrer">
+                INSTAGRAM
+              </a>
+              <a href="https://www.facebook.com/" target="_blank" rel="noreferrer">
+                FACEBOOK
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+        {/* Footer Brand Statement */}
+        <div className="footer-brand">
+          <h2>ADVENTURE BEGINS WHERE THE ROAD ENDS.</h2>
+          <p>EXPERIENCE THE HIMALAYAS WITH MOTOLAND ADVENTURE</p>
+        </div>
+
+        {/* Bottom Footer */}
+        <div className="footer-bottom">
           <p>
-            Come as you are and find your way into the Himalayas.
-            <br />
-            Ride the roof of the world.
+            © {new Date().getFullYear()} Motoland Adventure.
+            All Rights Reserved.
+          </p>
+
+          <div className="footer-legal">
+            <Link href="/privacy-policy">Privacy Policy</Link>
+            <Link href="/terms-and-conditions">Terms & Conditions</Link>
+          </div>
+
+          <p className="footer-location">
+            MADE FOR THE LOVE OF ADVENTURE
           </p>
         </div>
-        <div className="footer-links">
-          <div>
-            <small>EXPLORE</small>
-            <Link href="/tours">All expeditions</Link>
-            <Link href="/about">Our story</Link>
-            <Link href="/contact">Get in touch</Link>
-          </div>
-          <div>
-            <small>BASED IN</small>
-            <span>Leh, Ladakh, Saboo Village Road, 194101</span>
-            <span>Indian Himalayas</span>
-            <a href="mailto:hello@motolandadventure.com">
-              motolandadventure@gmail.com
-            </a>
-          </div>
-        </div>
-      </div>
-      <div className="footer-bottom">
-        <span>© {new Date().getFullYear()} Motoland Adventure</span>
-        <span>BORN IN LEH. BUILT FOR THE RIDE.</span>
+
       </div>
     </footer>
   );
 }
+
+
