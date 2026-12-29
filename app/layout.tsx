@@ -37,27 +37,27 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       {
-        url: "/favicon/favicon-16x16.webp",
+        url: "/images/favicon/favicon-16x16.webp",
         sizes: "16x16",
         type: "image/webp",
       },
       {
-        url: "/favicon/favicon-32x32.webp",
+        url: "/images/favicon/favicon-32x32.webp",
         sizes: "32x32",
         type: "image/webp",
       },
       {
-        url: "/favicon/android-chrome-192x192.webp",
+        url: "/images/favicon/android-chrome-192x192.webp",
         sizes: "192x192",
         type: "image/webp",
       },
     ],
 
-    shortcut: "/favicon/favicon-32x32.webp",
+    shortcut: "/images/favicon/favicon-32x32.webp",
 
     apple: [
       {
-        url: "/favicon/apple-touch-icon.png",
+        url: "/images/favicon/apple-touch-icon.png",
         sizes: "180x180",
         type: "image/png",
       },
