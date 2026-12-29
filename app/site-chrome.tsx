@@ -10,7 +10,7 @@ export function SiteHeader() {
     <header className="site-header">
       <div className="nav-wrap">
         <Link href="/" className="brand header-logo" aria-label="Motoland Adventure home">
-          <Image src="/images/brand/motolandadventurelogo.png" alt="Motoland Adventure" width={300} height={100} className="site-logo-image" priority />
+          <Image src="/images/brand/motoland-adventure-logo.png" alt="Motoland Adventure" width={300} height={100} className="site-logo-image" priority />
         </Link>
         <button
           className="mobile-toggle"
@@ -59,7 +59,7 @@ export function SiteFooter() {
           {/* Company Information */}
           <div className="footer-column footer-about">
              <Link href="/" className="brand footer-logo" aria-label="Motoland Adventure home">
-              <Image src="/images/brand/motolandadventurelogo.png" alt="Motoland Adventure" width={300} height={100} className="site-logo-image" />
+              <Image src="/images/brand/motoland-adventure-logo.png" alt="Motoland Adventure" width={300} height={100} className="site-logo-image" />
             </Link>
 
             <p className="footer-description">
