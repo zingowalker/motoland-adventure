@@ -83,7 +83,7 @@ export default function Home() {
 
           <div className="hero-actions">
             <Link href="/tours" className="button button-orange">
-              EXPLORE EXPEDITIONS <ArrowUpRight size={17} />
+              EXPLORE TOURS <ArrowUpRight size={17} />
             </Link>
             <Link href="/about" className="text-link light-link">
               GET TO KNOW US <ArrowRight size={16} />
@@ -147,9 +147,9 @@ export default function Home() {
             <div className="section-kicker">CHOOSE YOUR JOURNEY</div>
             <h2>THE HIMALAYAN EXPEDITIONS</h2>
           </div>
-          <Link href="/tours" className="under-link">
+          {/* <Link href="/tours" className="under-link">
             VIEW ALL TOURS <ArrowUpRight size={15} />
-          </Link>
+          </Link> */}
         </div>
         {/* <div className="tour-grid">
           {tours.map((t) => (

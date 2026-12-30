@@ -22,9 +22,9 @@ export function SiteHeader() {
           {open ? <X /> : <Menu />}
         </button>
         <nav id="main-navigation" className={open ? "nav-links nav-open" : "nav-links"}>
-          <Link href="/tours" onClick={() => setOpen(false)}>
-            EXPEDITIONS
-          </Link>
+          {/* <Link href="/tours" onClick={() => setOpen(false)}>
+            MOTORCYCLE TOURS
+          </Link> */}
           <Link href="/about" onClick={() => setOpen(false)}>
             OUR STORY
           </Link>
