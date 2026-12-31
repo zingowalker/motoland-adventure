@@ -72,6 +72,7 @@ export function SiteFooter() {
             <p className="footer-contact">
               <a href="mailto:info@motolandadventure.com">
                 hello@motolandadventure.com
+                motolandadventure@gmail.com
               </a>
             </p>
 
