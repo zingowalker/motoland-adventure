@@ -905,7 +905,7 @@
       rgba(15,19,16,.96),
       rgba(15,19,16,.83)
     ),
-    url("/images/tours/ladakh-7-day-tour.webp")
+    var(--tour-cta-image, url("/images/tours/ladakh-7-day-tour.webp"))
       center 55% / cover no-repeat;
   color: white;
 }

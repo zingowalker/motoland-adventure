@@ -8,6 +8,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
     },
     sitemap:
-      "https://motolandadventure.com/sitemap.xml",
+      "https://www.motolandadventure.com/sitemap.xml",
   };
 }

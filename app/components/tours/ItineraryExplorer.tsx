@@ -4,14 +4,7 @@ import { useState } from "react";
 
 
 
-type ItineraryDay = {
-  day: string;
-  title: string;
-  route: string;
-  distance: string;
-  description: string;
-  activities: string[];
-};
+import type { ItineraryDay } from "../../data/tours/types";
 
 type ItineraryExplorerProps = {
   itinerary: ItineraryDay[];

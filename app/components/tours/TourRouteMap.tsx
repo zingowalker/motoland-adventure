@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   MapContainer,
   TileLayer,
@@ -12,51 +12,41 @@ import {
 } from "react-leaflet";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
-import "./route-map.css";
 
-type Stop = {
-  name: string;
-  position: [number, number];
-};
+import type { TourMapData } from "../../data/tours/types";
 
-const stops: Stop[] = [
-  { name: "Leh", position: [34.1526, 77.5771] },
-  { name: "Magnetic Hill", position: [34.1639, 77.3753] },
-  { name: "Sangam Point", position: [34.1045, 77.3444] },
-  { name: "Khardung La", position: [34.2783, 77.6042] },
-  { name: "Diskit", position: [34.5539, 77.5460] },
-  { name: "Hunder", position: [34.5794, 77.4270] },
-  { name: "Turtuk", position: [34.8480, 76.8320] },
-  { name: "Agham", position: [34.3860, 77.9460] },
-  { name: "Shyok", position: [34.3970, 78.0200] },
-  { name: "Durbuk", position: [34.0500, 78.1800] },
-  { name: "Pangong Lake", position: [33.7700, 78.6500] },
-  { name: "Chang La", position: [34.0600, 78.2300] },
-  { name: "Leh", position: [34.1526, 77.5771] },
-];
-
-const mapBounds = L.latLngBounds(
-  stops.map((stop) => stop.position)
-);
-
-function FitMap() {
+function FitMap({ bounds }: { bounds: L.LatLngBounds }) {
   const map = useMap();
 
   useEffect(() => {
-    map.fitBounds(mapBounds, {
+    map.fitBounds(bounds, {
       padding: [35, 35],
     });
-  }, [map]);
+  }, [map, bounds]);
 
   return null;
 }
 
-export default function TourRouteMap() {
+export default function TourRouteMap({
+  stops,
+  description,
+  duration,
+  startFinish,
+  motorcycle,
+}: TourMapData) {
+  const mapBounds = useMemo(() => L.latLngBounds(
+    stops.map((stop) => stop.position)
+  ), [stops]);
   const [route, setRoute] = useState<[number, number][]>([]);
   const [loading, setLoading] = useState(true);
   const [routeError, setRouteError] = useState(false);
 
   useEffect(() => {
+    const controller = new AbortController();
+    setRoute([]);
+    setLoading(true);
+    setRouteError(false);
+
     const getRoute = async () => {
       try {
         const coordinates = stops
@@ -67,7 +57,8 @@ export default function TourRouteMap() {
           .join(";");
 
         const response = await fetch(
-          `https://router.project-osrm.org/route/v1/driving/${coordinates}?overview=full&geometries=geojson&steps=false`
+          `https://router.project-osrm.org/route/v1/driving/${coordinates}?overview=full&geometries=geojson&steps=false`,
+          { signal: controller.signal }
         );
 
         if (!response.ok) {
@@ -91,17 +82,19 @@ export default function TourRouteMap() {
             ]
           );
 
-        setRoute(routePoints);
+        if (!controller.signal.aborted) setRoute(routePoints);
       } catch (error) {
+        if (controller.signal.aborted) return;
         console.error("Ladakh route error:", error);
         setRouteError(true);
       } finally {
-        setLoading(false);
+        if (!controller.signal.aborted) setLoading(false);
       }
     };
 
     getRoute();
-  }, []);
+    return () => controller.abort();
+  }, [stops]);
 
   return (
     <section className="route-map-section">
@@ -113,17 +106,13 @@ export default function TourRouteMap() {
 
           <h2>Explore the route.</h2>
 
-          <p>
-            From Leh crossing Khardung La to Nubra,
-            across the Shyok Valley and towards Pangong Lake.
-            Experience the best of Ladakh on two wheels.
-          </p>
+          <p>{description}</p>
         </div>
 
         <div className="route-map-meta">
-          <span>7 DAYS</span>
-          <span>LEH TO LEH</span>
-          <span>HIMALAYAN 450</span>
+          <span>{duration}</span>
+          <span>{startFinish}</span>
+          <span>{motorcycle}</span>
         </div>
       </div>
 
@@ -133,7 +122,7 @@ export default function TourRouteMap() {
           scrollWheelZoom={false}
           className="motoland-leaflet-map"
         >
-          <FitMap />
+          <FitMap bounds={mapBounds} />
 
           <TileLayer
             attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
@@ -154,13 +143,13 @@ export default function TourRouteMap() {
           )}
 
           {stops.map((stop, index) => {
-            const isLeh = index === 0 || index === stops.length - 1;
+            const isEndpoint = index === 0 || index === stops.length - 1;
 
             return (
               <CircleMarker
                 key={`${stop.name}-${index}`}
                 center={stop.position}
-                radius={isLeh ? 6 : 4}
+                radius={isEndpoint ? 6 : 4}
                 pathOptions={{
                   color: "#ffffff",
                   weight: 2,

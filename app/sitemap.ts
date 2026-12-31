@@ -1,22 +1,15 @@
-
 import type { MetadataRoute } from "next";
+import { tours } from "./data/tours";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://motolandadventure.com";
-
+  const baseUrl = "https://www.motolandadventure.com";
   const pages = [
     "",
-    // "/motorcycle-tours",
     "/about-ladakh",
-    "/7-day-ladakh-motorcycle-tour",
-    // "/11-day-ladakh-motorcycle-tour",
-    // "/leh-to-zanskar-motorcycle-tour",
-    // "/private-motorcycle-tours",
-    // "/group-motorcycle-tours",
-    // "/ladakh-travel-guide",
     "/contact",
-    "/tours",
     "/about",
+    ...tours.filter((tour) => tour.status === "published")
+      .map((tour) => `/tours/${tour.slug}`),
   ];
 
   return pages.map((page) => ({
