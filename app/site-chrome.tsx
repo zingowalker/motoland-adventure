@@ -125,12 +125,12 @@ export function SiteFooter() {
             </Link>
 
             <div className="footer-socials">
-              <a href="https://www.instagram.com/" target="_blank" rel="noreferrer">
+              <a href="https://www.instagram.com/motolandadventure2027/" target="_blank" rel="noreferrer">
                 INSTAGRAM
               </a>
-              <a href="https://www.facebook.com/" target="_blank" rel="noreferrer">
+              {/* <a href="https://www.facebook.com/" target="_blank" rel="noreferrer">
                 FACEBOOK
-              </a>
+              </a> */}
             </div>
           </div>
 
