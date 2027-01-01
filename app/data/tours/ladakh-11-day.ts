@@ -2,7 +2,7 @@ import type { Tour } from "./types";
 
 export const ladakh11Day: Tour = {
   slug: "11-day-ladakh-motorcycle-tour",
-  status: "draft",
+  status: "published",
 
   title: "11-Day Ladakh Motorcycle Tour",
   heroHeading: ["11-Day Ladakh", "Motorcycle Tour"],

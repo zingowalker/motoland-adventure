@@ -56,10 +56,10 @@ const tours = [
   {
     num: "03",
     name: "Manali Leh Srinagar Bike Tour",
-    href: "/tours/12-day-manali-leh-srinagar-bike-tour",
+    href: "/tours/manali-leh-srinagar-bike-tour",
     days: "12 DAYS",
     route:
-      "Manali · Keylong · Sarchu · Leh · Nubra · Pangong · Kargil · Srinagar",
+      "Manali – Baralacha La – Sarchu – Tanglang La – Leh – Khardung La – Hunder – Turtuk – Hunder – Shyok – Pangong Lake – Chang La – Leh – Lamayuru – Fotu La – Kargil – Zoji La – Srinagar",
     tag: "THE ULTIMATE EXPEDITION",
     image: "/images/zanskarmotorbiketour.png",
     desc: "Planning your first Himalayan ride? Our guided Manali Leh Srinagar bike tour is built for both experienced and first-time Himalayan riders, with a well-paced route, acclimatization time, experienced guides, and a support vehicle and mechanic to help along the way.",
