@@ -64,6 +64,17 @@ const tours = [
     image: "/images/zanskarmotorbiketour.png",
     desc: "Planning your first Himalayan ride? Our guided Manali Leh Srinagar bike tour is built for both experienced and first-time Himalayan riders, with a well-paced route, acclimatization time, experienced guides, and a support vehicle and mechanic to help along the way.",
   },
+  {
+    num: "04",
+    name: "Umling-la Motorcycle Tour",
+    href: "/tours/8-day-umling-la-motorcycle-tour",
+    days: "08 DAYS",
+    route:
+      "eh – Khardung La – Diskit – Hunder – Turtuk – Hunder – Shyok – Durbuk – Pangong Tso – Merak – Chushul – Hanle – Umling La – Tso Moriri (Karzok) – Puga Valley – Leh",
+    tag: "High-Altitude Expedition",
+    image: "/images/tours/pangong.webp",
+    desc: "Planning your first Himalayan ride? Our guided Manali Leh Srinagar bike tour is built for both experienced and first-time Himalayan riders, with a well-paced route, acclimatization time, experienced guides, and a support vehicle and mechanic to help along the way.",
+  },
 ];
 export default function Home() {
   return (
