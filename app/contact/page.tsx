@@ -253,6 +253,9 @@ Sent via Motoland Adventure Website
                 <option value="Manali Leh Srinagar Bike Tour">
                   Manali Leh Srinagar Bike Tour
                 </option>
+                <option value="Manali Leh Srinagar Bike Tour">
+                  8-day-umling-la-motorcycle-tour
+                </option>
                 <option value="Custom itinerary">Custom itinerary</option>
               </select>
             </label>
