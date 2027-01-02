@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { tours } from "./data/tours";
-import { getIndexableDestinations } from "../data/destinations";
+import { getIndexableDestinations } from "./data/tours/destinations";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://www.motolandadventure.com";
