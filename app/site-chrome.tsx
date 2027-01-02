@@ -177,7 +177,7 @@ export function SiteFooter() {
             </div>
             <div className="footer-socials">
               <a
-                href="https://www.instagram.com/motolandadventure2027/"
+                href="https://www.instagram.com/motolandadventureladakh/"
                 target="_blank"
                 rel="noreferrer"
               >

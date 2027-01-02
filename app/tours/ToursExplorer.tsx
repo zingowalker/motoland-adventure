@@ -12,7 +12,9 @@ export default function ToursExplorer({ tours }: { tours: TourCardData[] }) {
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState("featured");
 
-  const destinations = [...new Set(tours.flatMap((tour) => tour.regions))].sort();
+  const destinations = Array.from(
+  new Set(tours.flatMap((tour) => tour.regions))
+).sort();
   const visible = tours.filter((tour) => {
     const matchesDestination = destination === "all" || tour.regions.includes(destination);
     const matchesDuration = duration === "all" ||
