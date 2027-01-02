@@ -308,6 +308,52 @@ export default function Home() {
           </div>
         </div>
       </section>
+      {/* TREKKING & HIKING PARTNER */}
+
+<section
+  className="adventure-partner"
+  id="adventure-partner"
+>
+  <div className="adventure-partner-container">
+
+    {/* Partner Image */}
+    <div className="adventure-partner-image" />
+
+    {/* Partner Content */}
+    <div className="adventure-partner-content">
+
+      <span className="adventure-partner-eyebrow">
+        OUR TREKKING & HIKING PARTNER
+      </span>
+
+      <h2>
+        Beyond <em>Two Wheels.</em>
+      </h2>
+
+      <h3>Eco India Journeys</h3>
+
+      <p>
+        Explore the Himalayas on foot with our trekking
+        and hiking partner, Eco India Journeys.
+        Discover remote trails, mountain villages
+        and a different perspective of the landscapes
+        we ride through.
+      </p>
+
+      <a
+        href="https://ecoindiajourneys.com/"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="adventure-partner-button"
+      >
+        EXPLORE TREKKING & HIKING
+        <ArrowUpRight size={18} />
+      </a>
+
+    </div>
+  </div>
+</section>
     </main>
+    
   );
 }

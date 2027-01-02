@@ -2035,3 +2035,230 @@ body {
 @media (min-width: 561px) and (max-width: 850px) {
   .tour-section .tour-card:last-child { grid-column: 1 / -1; max-width: calc((100% - 22px) / 2); width: 100%; justify-self: center; }
 }
+
+/* =========================================
+   ADVENTURE PARTNER — ECO INDIA JOURNEYS
+========================================= */
+
+.adventure-partner {
+  background: var(--paper);
+  padding: 100px var(--page-gutter, 6%);
+}
+
+.adventure-partner-container {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  background: #e8e6de;
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+/* PARTNER IMAGE */
+
+.adventure-partner-image {
+  min-height: 480px;
+  background-image:
+    linear-gradient(
+      rgba(23, 26, 24, 0.08),
+      rgba(23, 26, 24, 0.15)
+    ),
+    url("/images/monksofphuktal.png");
+
+  background-size: cover;
+  background-position: center;
+  background-color: #303c3b;
+}
+
+/* PARTNER CONTENT */
+
+.adventure-partner-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-width: 0;
+  padding: clamp(30px, 5vw, 65px);
+}
+
+.adventure-partner-eyebrow {
+  display: block;
+  color: #a74725;
+  font-family: "Manrope", sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.6;
+  letter-spacing: 2px;
+  margin-bottom: 24px;
+}
+
+.adventure-partner-content h2 {
+  color: var(--ink);
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(38px, 4.5vw, 65px);
+  font-weight: 800;
+  letter-spacing: -3px;
+  line-height: 1.05;
+  margin: 0 0 25px;
+}
+
+.adventure-partner-content h2 em {
+  font-family: "Playfair Display", serif;
+  font-weight: 500;
+  font-style: italic;
+}
+
+.adventure-partner-content h3 {
+  color: var(--ink);
+  font-family: "Manrope", sans-serif;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+  margin: 0 0 15px;
+}
+
+.adventure-partner-content p {
+  max-width: 480px;
+  color: #5b6159;
+  font-size: 15px;
+  line-height: 1.85;
+  margin: 0 0 30px;
+}
+
+/* PARTNER BUTTON */
+
+.adventure-partner-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 16px 22px;
+  background: var(--ink);
+  border: 1px solid var(--ink);
+  color: #ffffff;
+  font-family: "Manrope", sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  line-height: 1.5;
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.adventure-partner-button:hover {
+  background: #a74725;
+  border-color: #a74725;
+  color: #ffffff;
+}
+
+.adventure-partner-button svg {
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+}
+
+.adventure-partner-button:hover svg {
+  transform: translate(3px, -3px);
+}
+
+.adventure-partner-button:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 4px;
+}
+
+/* FOOTER ADVENTURE PARTNER */
+
+.site-footer .footer-adventure-partner {
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  padding-top: 22px;
+  margin-top: 25px;
+  margin-bottom: 22px;
+}
+
+.site-footer .footer-adventure-partner h4 {
+  color: #f2b47e;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  line-height: 1.6;
+  margin: 0 0 12px;
+}
+
+.site-footer .footer-adventure-partner a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  transition: color 0.25s ease;
+}
+
+.site-footer .footer-adventure-partner a:hover {
+  color: #f2b47e;
+}
+
+.footer-adventure-partner a:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 4px;
+}
+
+/* TABLET */
+
+@media (max-width: 850px) {
+  .adventure-partner {
+    padding-top: 70px;
+    padding-bottom: 70px;
+  }
+
+  .adventure-partner-container {
+    grid-template-columns: 1fr;
+  }
+
+  .adventure-partner-image {
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+  }
+
+  .adventure-partner-content {
+    padding: 40px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 560px) {
+  .adventure-partner {
+    padding-top: 50px;
+    padding-bottom: 50px;
+  }
+
+  .adventure-partner-content {
+    padding: 28px 22px;
+  }
+
+  .adventure-partner-content h2 {
+    font-size: 38px;
+    letter-spacing: -1.8px;
+  }
+
+  .adventure-partner-content h3 {
+    font-size: 23px;
+  }
+
+  .adventure-partner-content p {
+    font-size: 14px;
+  }
+
+  .adventure-partner-button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .adventure-partner-button,
+  .adventure-partner-button svg {
+    transition: none;
+  }
+}
