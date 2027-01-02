@@ -22,9 +22,9 @@ export function SiteHeader() {
           {open ? <X /> : <Menu />}
         </button>
         <nav id="main-navigation" className={open ? "nav-links nav-open" : "nav-links"}>
-          {/* <Link href="/tours" onClick={() => setOpen(false)}>
+          <Link href="/tours" onClick={() => setOpen(false)}>
             MOTORCYCLE TOURS
-          </Link> */}
+          </Link>
           <Link href="/about" onClick={() => setOpen(false)}>
             OUR STORY
           </Link>
@@ -90,7 +90,7 @@ export function SiteFooter() {
             <ul>
               <li><Link href="/">Home</Link></li>
               <li><Link href="/about">About Us</Link></li>
-              <li><Link href="/itineraries">Motorcycle Tours</Link></li>
+              <li><Link href="/tours">Motorcycle Tours</Link></li>
               <li><Link href="/destinations">Destinations</Link></li>
               <li><Link href="/gallery">Gallery</Link></li>
               <li><Link href="/contact">Contact Us</Link></li>

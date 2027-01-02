@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import { tourCards } from "./data/tours/catalog";
 import {
   ArrowDown,
   ArrowRight,
@@ -12,16 +13,24 @@ import {
 
 import type { Metadata } from "next";
 
+
+
 export const metadata: Metadata = {
+  title: "Ladakh Motorcycle Tours 2027",
+
+  description:
+    "Explore guided motorcycle tours across Ladakh, Zanskar, Manali and the Indian Himalayas with Motoland Adventure. Find your next Royal Enfield motorcycle expedition.",
+
   alternates: {
     canonical: "/",
   },
 
   openGraph: {
-    url: "/",
-    title: "Ladakh Motorcycle Tours 2027 | Motoland Adventure",
+    title:
+      "Ladakh Motorcycle Tours 2027 | Motoland Adventure",
     description:
-      "Guided motorcycle expeditions across Ladakh, Zanskar and the Indian Himalayas.",
+      "Discover our collection of guided motorcycle expeditions across the Indian Himalayas.",
+    url: "/",
     images: [
       {
         url: "/images/seo/ladakh-motorcycle-tours-og.jpg",
@@ -32,50 +41,6 @@ export const metadata: Metadata = {
   },
 };
 
-const tours = [
-  {
-    num: "01",
-    name: "Epic 7-Day Ladakh Motorcycle Tour",
-    href: "/tours/7-day-ladakh-motorcycle-tour",
-    days: "7 DAYS",
-    route: "Leh - Sham Valley - Nubra - Turtuk - Pangong - Leh",
-    tag: "THE CLASSIC",
-    image: "/images/epicmotorbiketour.png",
-    desc: "Experience the best of Ladakh on a 7-day motorcycle adventure featuring scenic mountain routes, iconic high-altitude passes, cultural discoveries, and professional local tour support.",
-  },
-  {
-    num: "02",
-    name: "Ladakh Motorcycle Tour: 11-Day Guided Himalayan Bike Expedition",
-    href: "/tours/11-day-ladakh-motorcycle-tour",
-    days: "11 DAYS",
-    route: "Leh – Hall of Fame – Sangam – Leh Palace – Shanti Stupa - Khardung La - Diskit - Hunder - Sumur - Turtuk - Shyok - Pangong Lake - Hanle - Umling La - Demchok - Karzok (Tso Moriri) – Leh",
-    tag: "THE REMOTE ROUTE",
-    image: "/images/uminglabiketour.png",
-    desc: "Experience an unforgettable 11-day Ladakh motorcycle tour through the mighty Himalayas, conquering legendary mountain passes, exploring remote valleys, and discovering the breathtaking beauty of Ladakh.",
-  },
-  {
-    num: "03",
-    name: "Manali Leh Srinagar Bike Tour",
-    href: "/tours/manali-leh-srinagar-bike-tour",
-    days: "12 DAYS",
-    route:
-      "Manali – Baralacha La – Sarchu – Tanglang La – Leh – Khardung La – Hunder – Turtuk – Hunder – Shyok – Pangong Lake – Chang La – Leh – Lamayuru – Fotu La – Kargil – Zoji La – Srinagar",
-    tag: "THE ULTIMATE EXPEDITION",
-    image: "/images/zanskarmotorbiketour.png",
-    desc: "Planning your first Himalayan ride? Our guided Manali Leh Srinagar bike tour is built for both experienced and first-time Himalayan riders, with a well-paced route, acclimatization time, experienced guides, and a support vehicle and mechanic to help along the way.",
-  },
-  {
-    num: "04",
-    name: "Umling-la Motorcycle Tour",
-    href: "/tours/8-day-umling-la-motorcycle-tour",
-    days: "08 DAYS",
-    route:
-      "eh – Khardung La – Diskit – Hunder – Turtuk – Hunder – Shyok – Durbuk – Pangong Tso – Merak – Chushul – Hanle – Umling La – Tso Moriri (Karzok) – Puga Valley – Leh",
-    tag: "High-Altitude Expedition",
-    image: "/images/tours/pangong.webp",
-    desc: "Planning your first Himalayan ride? Our guided Manali Leh Srinagar bike tour is built for both experienced and first-time Himalayan riders, with a well-paced route, acclimatization time, experienced guides, and a support vehicle and mechanic to help along the way.",
-  },
-];
 export default function Home() {
   return (
     <main>
@@ -158,54 +123,24 @@ export default function Home() {
             <div className="section-kicker">CHOOSE YOUR JOURNEY</div>
             <h2>THE HIMALAYAN EXPEDITIONS</h2>
           </div>
-          {/* <Link href="/tours" className="under-link">
-            VIEW ALL TOURS <ArrowUpRight size={15} />
-          </Link> */}
         </div>
-        {/* <div className="tour-grid">
-          {tours.map((t) => (
-            <article className="tour-card" key={t.num}>
-              <Link href="/tours" className="tour-image">
-                <Image
-                  src={t.image}
-                  alt="Himalayan mountain landscape"
-                  fill
-                  sizes="(max-width: 800px) 100vw, 33vw"
-                />
-                <span className="tour-number">{t.num}</span>
-                <span className="tour-tag">{t.tag}</span>
-              </Link>
-              <div className="tour-info">
-                <div className="tour-meta">
-                  <span>{t.days}</span>
-                  <span>{t.route}</span>
-                </div>
-                <h3>{t.name}</h3>
-                <p>{t.desc}</p>
-                <Link href="/contact" className="card-link">
-                  ENQUIRE ABOUT THIS RIDE <ArrowUpRight size={15} />
-                </Link>
-              </div>
-            </article>
-          ))}
-        </div> */}
         <div className="tour-grid">
-          {tours.map((t) => (
-            <article className="tour-card" key={t.num}>
+          {tourCards.slice(0, 3).map((t) => (
+            <article className="tour-card" key={t.slug}>
               <Link href={t.href} className="tour-image">
                 <Image
                   src={t.image}
-                  alt={`${t.name} motorcycle expedition in Ladakh`}
+                  alt={t.imageAlt}
                   fill
-                  sizes="(max-width: 800px) 100vw, 33vw"
+                  sizes="(max-width: 560px) 100vw, (max-width: 850px) 50vw, 33vw"
                 />
-                <span className="tour-number">{t.num}</span>
+
                 <span className="tour-tag">{t.tag}</span>
               </Link>
 
               <div className="tour-info">
                 <div className="tour-meta">
-                  <span>{t.days}</span>
+                  <span>{t.days} DAYS</span>
                   <span>{t.route}</span>
                 </div>
 
@@ -221,6 +156,11 @@ export default function Home() {
               </div>
             </article>
           ))}
+        </div>
+        <div className="view-all-tours-wrap">
+          <Link href="/tours" className="view-all-tours-btn">
+            View All Motorcycle Tours <ArrowUpRight size={19} />
+          </Link>
         </div>
       </section>
       <section className="manifesto">

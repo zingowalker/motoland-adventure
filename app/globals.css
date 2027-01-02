@@ -860,9 +860,6 @@ select {
   .tour-grid {
     grid-template-columns: 1fr 1fr;
   }
-  .tour-card:last-child {
-    display: none;
-  }
   .feature-grid {
     grid-template-columns: 1fr 1fr;
     gap: 35px;
@@ -1973,4 +1970,68 @@ body {
   .footer-logo { width: 220px; }
   .site-footer .footer-main { padding-top: 45px; }
   .site-footer .footer-bottom { align-items: flex-start; }
+}
+
+
+/* View all motorcycle tours */
+
+.view-all-tours-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 42px;
+  margin-bottom: 12px;
+}
+
+.view-all-tours-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 17px 30px;
+  background: var(--ink);
+  color: var(--paper);
+  border: 1px solid var(--ink);
+  font-family: "Manrope", sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: all 0.25s ease;
+}
+
+.view-all-tours-btn:hover {
+  background: var(--orange);
+  border-color: var(--orange);
+  color: #fff;
+  transform: translateY(-3px);
+}
+
+.view-all-tours-btn svg {
+  transition: transform 0.25s ease;
+}
+
+.view-all-tours-btn:hover svg {
+  transform: translate(3px, -3px);
+}
+
+@media (max-width: 600px) {
+  .view-all-tours-wrap {
+    margin-top: 28px;
+  }
+
+  .view-all-tours-btn {
+    width: 100%;
+    padding: 16px 20px;
+  }
+}
+/* Featured tours: always display all three, including on tablets. */
+.tour-section .tour-grid { align-items: stretch; }
+.tour-section .tour-card { display: flex; flex-direction: column; min-width: 0; }
+.tour-section .tour-info { flex: 1; display: flex; flex-direction: column; }
+.tour-section .tour-info .card-link { align-self: flex-start; margin-top: auto; padding-top: 16px; }
+.tour-section .tour-meta { flex-direction: column; gap: 7px; font-size: 10px; line-height: 1.5; }
+.tour-section .tour-info p { min-height: 0; }
+.tour-section .view-all-tours-btn:focus-visible { outline: 3px solid var(--orange); outline-offset: 4px; }
+@media (min-width: 561px) and (max-width: 850px) {
+  .tour-section .tour-card:last-child { grid-column: 1 / -1; max-width: calc((100% - 22px) / 2); width: 100%; justify-self: center; }
 }
