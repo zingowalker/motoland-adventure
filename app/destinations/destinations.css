@@ -1,0 +1,101 @@
+/* Destination routes only — inherits the existing Motoland Adventure palette. */
+.ma-dest {
+  --ma-dest-ink: var(--ink, #171a18);
+  --ma-dest-paper: var(--paper, #f2f0e9);
+  --ma-dest-orange: var(--orange, #e66b3d);
+  --ma-dest-line: var(--line, #d8d6ce);
+  --ma-dest-muted: #575b53;
+  background: var(--ma-dest-paper);
+  color: var(--ma-dest-ink);
+  font-family: "DM Sans", sans-serif;
+  line-height: 1.6;
+}
+.ma-dest *, .ma-dest *::before, .ma-dest *::after { box-sizing: border-box; }
+.ma-dest h1, .ma-dest h2, .ma-dest h3, .ma-dest p { margin: 0; }
+.ma-dest h1, .ma-dest h2, .ma-dest h3 { font-family: Manrope, sans-serif; letter-spacing: -.045em; line-height: 1.12; }
+.ma-dest h1 { font-size: clamp(2.75rem, 7vw, 6.6rem); font-weight: 800; max-width: 1000px; color: inherit; overflow-wrap: anywhere; }
+.ma-dest h1 em { font-family: "Playfair Display", serif; font-weight: 500; }
+.ma-dest h2 { font-size: clamp(2rem, 3.5vw, 3.4rem); font-weight: 800; }
+.ma-dest h3 { font-size: clamp(1.35rem, 2vw, 1.75rem); font-weight: 800; }
+.ma-dest p { font-size: 1rem; }
+.ma-dest a { color: inherit; text-decoration: none; }
+.ma-dest a:focus-visible { outline: 3px solid #a34219; outline-offset: 4px; }
+.ma-dest-wrap { width: min(100% - 2 * clamp(20px, 5vw, 72px), 1240px); margin-inline: auto; }
+.ma-dest-hero {
+  position: relative; display: flex; align-items: flex-end; isolation: isolate;
+  min-height: clamp(400px, 62vh, 670px); background: #222d29; color: #fff;
+  overflow: hidden; padding-block: 72px;
+}
+.ma-dest-hero-detail { min-height: clamp(390px, 55vh, 570px); }
+.ma-dest-hero-image { object-fit: cover; object-position: center; }
+.ma-dest-hero-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(16,23,20,.85), rgba(16,23,20,.4) 75%), linear-gradient(0deg,rgba(16,23,20,.4),transparent 65%); }
+.ma-dest-hero-no-image { background: linear-gradient(115deg, #222d29, #586b60); }
+.ma-dest-hero-content { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 22px; }
+.ma-dest-hero-content > p:not(.ma-dest-kicker) { max-width: 670px; font-size: clamp(1.05rem, 1.8vw, 1.3rem); color: #f2f0e9; }
+.ma-dest .ma-dest-kicker { font-family: Manrope, sans-serif; letter-spacing: .11em; font-size: .75rem; font-weight: 800; text-transform: uppercase; color: #9d3d1b; }
+.ma-dest-hero .ma-dest-kicker, .ma-dest-partner .ma-dest-kicker { color: #f6b587; }
+.ma-dest .ma-dest-button { display: inline-flex; gap: 12px; align-items: center; justify-content: center; width: fit-content; max-width: 100%; padding: 14px 21px; background: var(--ma-dest-orange); color: #171a18; font-family: Manrope, sans-serif; font-weight: 800; font-size: .92rem; border: 1px solid transparent; border-radius: 2px; transition: background .2s, color .2s; }
+.ma-dest-button svg, .ma-dest-inline svg { flex-shrink: 0; }
+.ma-dest .ma-dest-button:hover { background: #f08b62; }
+.ma-dest .ma-dest-button-light { background: var(--ma-dest-paper); color: var(--ma-dest-ink); }
+.ma-dest-hero a:focus-visible, .ma-dest-partner a:focus-visible { outline-color: #fff; }
+.ma-dest-breadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; padding-block: 20px; border-bottom: 1px solid var(--ma-dest-line); color: var(--ma-dest-muted); font-size: .9rem; }
+.ma-dest-breadcrumb a:hover { text-decoration: underline; }
+.ma-dest-breadcrumb [aria-current] { color: var(--ma-dest-ink); font-weight: 700; }
+.ma-dest-section { padding-block: clamp(48px, 7vw, 96px); scroll-margin-top: 110px; }
+.ma-dest-intro { padding-top: clamp(36px, 5vw, 70px); }
+.ma-dest-intro-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: start; gap: clamp(30px, 7vw, 90px); }
+.ma-dest-intro-grid p { color: var(--ma-dest-muted); margin-block: 16px; font-size: 1.05rem; }
+.ma-dest-intro-grid > div > p:first-child { margin-top: 0; }
+.ma-dest .ma-dest-inline { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--ma-dest-orange); }
+.ma-dest-regions { background: #e9e6dc; }
+.ma-dest-section-heading { display: flex; flex-direction: column; gap: 15px; margin-bottom: 32px; }
+.ma-dest-section-heading > p { max-width: 730px; color: var(--ma-dest-muted); }
+.ma-dest-grid, .ma-dest-tour-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 2.4vw, 30px); }
+.ma-dest-card, .ma-dest-tour-card { min-width: 0; background: #faf8f3; border: 1px solid var(--ma-dest-line); border-radius: 3px; overflow: hidden; }
+.ma-dest .ma-dest-card-link, .ma-dest .ma-dest-tour-link { display: flex; flex-direction: column; height: 100%; }
+.ma-dest-card-link:focus-visible, .ma-dest-tour-link:focus-visible { outline-offset: -4px !important; }
+.ma-dest-card-image, .ma-dest-tour-image { position: relative; aspect-ratio: 16 / 10; background-color: #3e4a43; overflow: hidden; }
+.ma-dest-card-image img, .ma-dest-tour-image img { object-fit: cover; transition: transform .4s ease; }
+.ma-dest-card-link:hover img, .ma-dest-tour-link:hover img { transform: scale(1.045); }
+.ma-dest-card-no-image { background: linear-gradient(135deg, #21342b, #465448); color: #fff; }
+.ma-dest-card-no-image .ma-dest-card-body { min-height: 250px; justify-content: center; }
+.ma-dest-card-no-image .ma-dest-kicker, .ma-dest-card-no-image .ma-dest-card-action svg { color: #f6b587; }
+.ma-dest-card-no-image .ma-dest-card-body > p:not(.ma-dest-kicker) { color: #e1e5de; }
+.ma-dest-card-no-image .ma-dest-card-action { border-color: #879186; }
+.ma-dest-card-no-image .ma-dest-card-link:hover .ma-dest-card-action { color: #f6b587; }
+.ma-dest-card-no-image a:focus-visible { outline-color: #fff; }
+.ma-dest-card-body { display: flex; flex-direction: column; align-items: flex-start; flex: 1; gap: 13px; padding: clamp(19px, 2.2vw, 27px); }
+.ma-dest-card-body > p:not(.ma-dest-kicker) { color: var(--ma-dest-muted); }
+.ma-dest-card-action { display: flex; justify-content: space-between; gap: 12px; width: 100%; align-items: center; margin-top: auto; padding-top: 14px; border-top: 1px solid var(--ma-dest-line); font-weight: 800; font-size: .93rem; }
+.ma-dest-card-action svg { color: #a34219; flex-shrink: 0; }
+.ma-dest-card-link:hover .ma-dest-card-action, .ma-dest-tour-link:hover .ma-dest-card-action { color: #a34219; }
+.ma-dest-tour-duration { position: absolute; bottom: 14px; left: 14px; color: #fff; background: #171a18; font-weight: 700; padding: 6px 11px; border-radius: 2px; font-size: .83rem; }
+.ma-dest-highlights { padding: 26px; background: #e9e6dc; border-left: 3px solid var(--ma-dest-orange); }
+.ma-dest-highlights h3 { margin-bottom: 14px; }
+.ma-dest-highlights ul { margin: 0; padding: 0; list-style: none; }
+.ma-dest-highlights li { padding: 10px 0; border-bottom: 1px solid var(--ma-dest-line); }
+.ma-dest-highlights p { margin-bottom: 0; font-size: .88rem; }
+.ma-dest-empty { max-width: 780px; padding: clamp(24px, 4vw, 42px); border: 1px solid var(--ma-dest-line); background: #faf8f3; }
+.ma-dest-empty p { margin-block: 12px 22px; color: var(--ma-dest-muted); }
+.ma-dest-partner { background: #252e28; color: #f2f0e9; padding-block: clamp(36px, 5vw, 64px); }
+.ma-dest-partner-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 30px; }
+.ma-dest-partner h2 { font-size: clamp(1.7rem, 3vw, 2.7rem); margin-top: 10px; }
+.ma-dest-partner p:not(.ma-dest-kicker) { color: #dce0d8; max-width: 730px; margin-top: 10px; }
+@media (max-width: 990px) {
+  .ma-dest-grid, .ma-dest-tour-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ma-dest-intro-grid { gap: 28px; }
+  .ma-dest-partner-inner { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .ma-dest-grid, .ma-dest-tour-grid, .ma-dest-intro-grid { grid-template-columns: minmax(0, 1fr); }
+  .ma-dest-hero { min-height: 430px; padding-block: 45px; }
+  .ma-dest-hero-content { gap: 18px; }
+  .ma-dest-hero-shade { background: linear-gradient(0deg, rgba(16,23,20,.88), rgba(16,23,20,.42) 100%); }
+  .ma-dest-card-image, .ma-dest-tour-image { aspect-ratio: 16 / 9; }
+  .ma-dest-section-heading { margin-bottom: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ma-dest-card-image img, .ma-dest-tour-image img, .ma-dest-button { transition: none; }
+  .ma-dest-card-link:hover img, .ma-dest-tour-link:hover img { transform: none; }
+}
